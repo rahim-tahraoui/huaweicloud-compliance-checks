@@ -42,7 +42,7 @@ dependencies = [
   "huaweicloudsdkrds==3.1.204",
   "huaweicloudsdksmn==3.1.204",
   "huaweicloudsdkvpc==3.1.204",
-  "huaweicloudsdkwaf==3.1.204",
+  "huaweicloudsdkwaf==3.1.223",
   "jsonschema==4.23.0",
   "markdown==3.10.2",
   "markupsafe==3.0.3",
