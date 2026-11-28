@@ -83,11 +83,4 @@ Skills: project orientation, self-verify, offline scan, live scan, add check, ad
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: [SECURITY.md](SECURITY.md).
 
-## Known issues
 
-- `tests/core/cli_smoke_test.py::test_all_check_metadata_loads` asserts 72 checks; there are 121.
-- Two CTS tests expect `config/audit_config/cts.yaml` and `CTS_CONFIG_DEFAULTS`, which do not exist yet.
-
-## License
-
-Apache License 2.0 - see [LICENSE](LICENSE) and [NOTICE](NOTICE).
