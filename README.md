@@ -1,6 +1,6 @@
 # Huawei Cloud Compliance Checks
 
-[![CI](https://github.com/<OWNER>/huaweicloud-compliance-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/huaweicloud-compliance-checks/actions/workflows/ci.yml)
+[![CI](https://github.com/rahim-tahraoui/huaweicloud-compliance-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/rahim-tahraoui/huaweicloud-compliance-checks/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 
