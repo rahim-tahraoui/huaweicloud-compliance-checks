@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_cross_region_replication_enabled",
+  "CheckTitle": "Backups of CBR vaults are replicated to another region",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "The backups of every **CBR backup vault** should be **replicated to another region** by an enabled **replication policy**, so that they survive the loss of a whole region.",
+  "Risk": "Backups that live only in one region are lost together with the production data in a regional disaster.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Create a vault in the destination region.\n3. Create a **replication policy**, bind it to the source vault and enable it.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Replicate the backups of every vault to another region.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.003. Replication target vaults (protect type replication) are skipped."
+}

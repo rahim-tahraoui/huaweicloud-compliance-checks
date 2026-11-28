@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_login_policy_configured",
+  "CheckTitle": "A login authentication policy is configured",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "The **login authentication policy** should lock accounts after repeated failed logins and end idle console sessions. Limits come from `iam_login_policy_max_failed_attempts` (5), `iam_login_policy_min_lockout_minutes` (15) and `iam_login_policy_max_session_timeout_minutes` (60).",
+  "Risk": "Without **account lockout**, passwords can be guessed by **brute force**; long sessions leave unattended consoles open to takeover.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateDomainLoginPolicy --domain_id=<domain_id> --login_policy.login_failed_times=5 --login_policy.lockout_duration=15 --login_policy.session_timeout=60",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account administrator.\\n2. Open **IAM > Security Settings > Login Authentication Policy**.\\n3. Configure **Account Lockout Policy** and **Session Timeout Policy**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Configure account lockout and session timeout in the login authentication policy.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.015. Account validity (account_validity_period) and recent login information are not part of the verdict. Change the limits in the audit config."
+}

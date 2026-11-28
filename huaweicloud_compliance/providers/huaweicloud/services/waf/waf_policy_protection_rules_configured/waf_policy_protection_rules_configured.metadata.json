@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_policy_protection_rules_configured",
+  "CheckTitle": "Protection rules are configured in WAF policies",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "A **protection policy** should have **rules** in addition to the built-in basic protection. A rule type counts when its switch is on and it has at least one enabled rule. The types are set with `waf_required_rule_types` (CC, precise protection, IP blacklist/whitelist, geolocation, information leakage, data masking) and the number of types a policy needs with `waf_min_rule_types_configured`.",
+  "Risk": "A policy that only has the default basic protection cannot limit request rates, block known bad sources or hide sensitive data, so it does not reflect the application's real risks.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF CreateCustomRule --policy_id=<policy_id> --name=<rule_name> --conditions=<conditions> --action.category=block",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Policies** and select the policy.\\n4. Switch on the protection types you need (**CC Attack Protection**, **Precise Protection**, **Blacklist and Whitelist**...) and **Add Rule** to each.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Add and enable protection rules in every policy that is in use.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.009. Inputs: waf_required_rule_types and waf_min_rule_types_configured. Only policies bound to a domain are evaluated unless waf_evaluate_unbound_policies is true. Reports MANUAL when policies or rules cannot be read."
+}

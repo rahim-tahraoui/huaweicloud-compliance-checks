@@ -1,0 +1,48 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/cfw_local_data.json, worked out by hand. A deleted firewall (fw-deleted) is expected to be SKIPPED by every check.",
+  "cfw_log_management_enabled": {
+    "fw-good": "PASS",
+    "fw-weak": "FAIL",
+    "fw-partial": "FAIL",
+    "fw-creating": "PASS",
+    "fw-denied": "MANUAL",
+    "fw-eu": "PASS",
+    "123456789012-cfw-firewalls": "MANUAL"
+  },
+  "cfw_protection_enabled": {
+    "fw-good": "PASS",
+    "fw-weak": "FAIL",
+    "fw-partial": "PASS",
+    "fw-creating": "FAIL",
+    "fw-denied": "MANUAL",
+    "fw-eu": "PASS",
+    "123456789012-cfw-firewalls": "MANUAL"
+  },
+  "cfw_alarm_notification_enabled": {
+    "fw-good": "PASS",
+    "fw-weak": "FAIL",
+    "fw-partial": "FAIL",
+    "fw-creating": "PASS",
+    "fw-denied": "MANUAL",
+    "fw-eu": "PASS",
+    "123456789012-cfw-firewalls": "MANUAL"
+  },
+  "cfw_protection_policies_configured": {
+    "fw-good": "PASS",
+    "fw-weak": "FAIL",
+    "fw-partial": "FAIL",
+    "fw-creating": "PASS",
+    "fw-denied": "MANUAL",
+    "fw-eu": "PASS",
+    "123456789012-cfw-firewalls": "MANUAL"
+  },
+  "cfw_tags_configured": {
+    "fw-good": "PASS",
+    "fw-weak": "FAIL",
+    "fw-partial": "PASS",
+    "fw-creating": "PASS",
+    "fw-denied": "MANUAL",
+    "fw-eu": "PASS",
+    "123456789012-cfw-firewalls": "MANUAL"
+  }
+}

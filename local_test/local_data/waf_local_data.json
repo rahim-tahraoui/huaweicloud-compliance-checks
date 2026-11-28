@@ -1,0 +1,807 @@
+{
+  "_readme": "Local WAF data for local tests. Sections under 'regions' have the shape of the matching Huawei Cloud WAF API response (field names follow huaweicloudsdkwaf.v1.model). 'ecs_instances' and 'security_groups' feed the one check that also needs ECS and VPC (waf_origin_ecs_allows_only_waf_ips); they are written in the shape of the repo's own service models, not of an API response. 'certificates' is split into 'waf' (uploaded to WAF) and 'scm' (managed in CCM): the local API returns 'scm' only when query_scm is true. Nothing here is real.",
+  "identity": {
+    "account_id": "123456789012"
+  },
+  "regions": {
+    "ap-southeast-1": {
+      "instances": [
+        {
+          "id": "waf-inst-1",
+          "instancename": "dedicated-1",
+          "status": 1
+        }
+      ],
+      "hosts": [
+        {
+          "id": "h-shop",
+          "hostid": "h-shop",
+          "hostname": "shop.example.com",
+          "policyid": "pol-strict",
+          "protect_status": 1,
+          "access_status": 1,
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.10",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "0",
+          "proxy": false,
+          "paid_type": "postPaid"
+        },
+        {
+          "id": "h-blog",
+          "hostid": "h-blog",
+          "hostname": "blog.example.com",
+          "policyid": "pol-basic",
+          "protect_status": 0,
+          "access_status": 1,
+          "server": [
+            {
+              "front_protocol": "HTTP",
+              "back_protocol": "HTTP",
+              "address": "203.0.113.20",
+              "port": 80,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "0",
+          "proxy": false,
+          "paid_type": "postPaid"
+        },
+        {
+          "id": "h-api",
+          "hostid": "h-api",
+          "hostname": "api.example.com",
+          "policyid": "pol-strict",
+          "protect_status": 1,
+          "access_status": 0,
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.30",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "ep-2",
+          "proxy": false,
+          "paid_type": "postPaid"
+        },
+        {
+          "id": "h-old",
+          "hostid": "h-old",
+          "hostname": "old.example.com",
+          "policyid": "pol-deleted",
+          "protect_status": -1,
+          "access_status": 1,
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.40",
+              "port": 8443,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "0",
+          "proxy": false,
+          "paid_type": "postPaid"
+        },
+        {
+          "id": "h-legacy",
+          "hostid": "h-legacy",
+          "hostname": "legacy.example.com",
+          "policyid": "",
+          "protect_status": 1,
+          "access_status": 1,
+          "server": [
+            {
+              "front_protocol": "HTTP",
+              "back_protocol": "HTTP",
+              "address": "203.0.113.50",
+              "port": 80,
+              "type": "ipv4"
+            },
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.50",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "0",
+          "proxy": false,
+          "paid_type": "postPaid"
+        }
+      ],
+      "premium_hosts": [
+        {
+          "id": "p-portal",
+          "hostid": "p-portal",
+          "hostname": "portal.example.com",
+          "policyid": "pol-basic",
+          "protect_status": 1,
+          "access_status": 1,
+          "enterprise_project_id": "0",
+          "loadbalancer_id": "lb-1",
+          "protocol_port": 443
+        }
+      ],
+      "host_details": {
+        "h-shop": {
+          "id": "h-shop",
+          "hostname": "shop.example.com",
+          "policyid": "pol-strict",
+          "protocol": "HTTPS",
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.10",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": 1,
+          "access_status": 1,
+          "enterprise_project_id": "0",
+          "tls": "TLS v1.2",
+          "certificateid": "cert-ccm-1"
+        },
+        "h-blog": {
+          "id": "h-blog",
+          "hostname": "blog.example.com",
+          "policyid": "pol-basic",
+          "protocol": "HTTP",
+          "server": [
+            {
+              "front_protocol": "HTTP",
+              "back_protocol": "HTTP",
+              "address": "203.0.113.20",
+              "port": 80,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": 0,
+          "access_status": 1,
+          "enterprise_project_id": "0"
+        },
+        "h-api": {
+          "id": "h-api",
+          "hostname": "api.example.com",
+          "policyid": "pol-strict",
+          "protocol": "HTTPS",
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.30",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": 1,
+          "access_status": 0,
+          "enterprise_project_id": "ep-2",
+          "tls": "TLS v1.2",
+          "certificateid": "cert-waf-1"
+        },
+        "h-old": {
+          "id": "h-old",
+          "hostname": "old.example.com",
+          "policyid": "pol-deleted",
+          "protocol": "HTTPS",
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.40",
+              "port": 8443,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": -1,
+          "access_status": 1,
+          "enterprise_project_id": "0",
+          "tls": "TLS v1.0",
+          "certificateid": "cert-unknown"
+        },
+        "h-legacy": {
+          "id": "h-legacy",
+          "hostname": "legacy.example.com",
+          "policyid": "",
+          "protocol": "HTTP&HTTPS",
+          "server": [
+            {
+              "front_protocol": "HTTP",
+              "back_protocol": "HTTP",
+              "address": "203.0.113.50",
+              "port": 80,
+              "type": "ipv4"
+            },
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.50",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": 1,
+          "access_status": 1,
+          "enterprise_project_id": "0",
+          "tls": "TLS v1.2",
+          "certificateid": "cert-ccm-1"
+        }
+      },
+      "premium_host_details": {
+        "p-portal": {
+          "id": "p-portal",
+          "hostname": "portal.example.com",
+          "protocol": "HTTPS",
+          "tls": "TLS v1.1",
+          "certificateid": "cert-ccm-2",
+          "policyid": "pol-basic",
+          "protect_status": 1,
+          "access_status": 1,
+          "enterprise_project_id": "0"
+        }
+      },
+      "policies": [
+        {
+          "id": "pol-strict",
+          "name": "strict-policy",
+          "level": 2,
+          "action": {
+            "category": "block"
+          },
+          "options": {
+            "webattack": true,
+            "cc": true,
+            "custom": true,
+            "whiteblackip": true,
+            "geoip": true,
+            "antileakage": true,
+            "privacy": false,
+            "antitamper": false,
+            "anticrawler": false
+          },
+          "hosts": [
+            "h-shop",
+            "h-api"
+          ],
+          "bind_host": [
+            {
+              "id": "h-shop",
+              "hostname": "h-shop"
+            },
+            {
+              "id": "h-api",
+              "hostname": "h-api"
+            }
+          ]
+        },
+        {
+          "id": "pol-basic",
+          "name": "basic-policy",
+          "level": 2,
+          "action": {
+            "category": "log"
+          },
+          "options": {
+            "webattack": true,
+            "cc": false,
+            "custom": false,
+            "whiteblackip": false,
+            "geoip": false,
+            "antileakage": false,
+            "privacy": false,
+            "antitamper": false,
+            "anticrawler": false
+          },
+          "hosts": [
+            "h-blog",
+            "p-portal"
+          ],
+          "bind_host": [
+            {
+              "id": "h-blog",
+              "hostname": "h-blog"
+            },
+            {
+              "id": "p-portal",
+              "hostname": "p-portal"
+            }
+          ]
+        },
+        {
+          "id": "pol-unbound",
+          "name": "unused-policy",
+          "level": 2,
+          "action": {
+            "category": "block"
+          },
+          "options": {
+            "webattack": true,
+            "cc": false,
+            "custom": false,
+            "whiteblackip": false,
+            "geoip": true,
+            "antileakage": false,
+            "privacy": false,
+            "antitamper": false,
+            "anticrawler": false
+          },
+          "hosts": [],
+          "bind_host": []
+        }
+      ],
+      "rules": {
+        "cc": {
+          "pol-strict": [
+            {
+              "id": "cc-1",
+              "policyid": "pol-strict",
+              "status": 1,
+              "action": {
+                "category": "block"
+              }
+            },
+            {
+              "id": "cc-2",
+              "policyid": "pol-strict",
+              "status": 0,
+              "action": {
+                "category": "block"
+              }
+            }
+          ]
+        },
+        "custom": {
+          "pol-strict": [
+            {
+              "id": "cu-1",
+              "policyid": "pol-strict",
+              "status": 1
+            }
+          ]
+        },
+        "whiteblackip": {
+          "pol-strict": [
+            {
+              "id": "ip-1",
+              "policyid": "pol-strict",
+              "status": 0
+            }
+          ]
+        },
+        "geoip": {
+          "pol-strict": [
+            {
+              "id": "geo-1",
+              "policyid": "pol-strict",
+              "status": 1
+            }
+          ],
+          "pol-unbound": [
+            {
+              "id": "geo-9",
+              "policyid": "pol-unbound",
+              "status": 1
+            }
+          ]
+        },
+        "antileakage": {
+          "pol-strict": [
+            {
+              "id": "al-1",
+              "policyid": "pol-strict",
+              "status": 1
+            }
+          ]
+        },
+        "privacy": {}
+      },
+      "lts": {
+        "0": {
+          "id": "lts-0",
+          "enabled": true,
+          "lts_id_info": {
+            "lts_group_id": "lg-1",
+            "lts_access_stream_id": "ls-a",
+            "lts_attack_stream_id": "ls-t"
+          }
+        },
+        "ep-2": {
+          "id": "lts-2",
+          "enabled": false
+        }
+      },
+      "notice_configs": [
+        {
+          "id": "n1",
+          "name": "attack-alarm",
+          "enabled": true,
+          "topic_urn": "urn:smn:ap-southeast-1:123456789012:waf-alarm",
+          "notice_class": "alert_notice",
+          "threat": [
+            "xss",
+            "sqli"
+          ]
+        },
+        {
+          "id": "n2",
+          "name": "cert-expiry",
+          "enabled": false,
+          "topic_urn": "urn:smn:ap-southeast-1:123456789012:cert",
+          "notice_class": "cert_notice"
+        }
+      ],
+      "certificates": {
+        "waf": [
+          {
+            "id": "cert-waf-1",
+            "name": "uploaded-cert",
+            "expire_time": 1900000000000,
+            "exp_status": 0,
+            "timestamp": 1700000000000,
+            "bind_host": []
+          },
+          {
+            "id": "cert-spare",
+            "name": "spare-cert",
+            "expire_time": 1900000000000,
+            "exp_status": 0,
+            "timestamp": 1700000000000,
+            "bind_host": []
+          }
+        ],
+        "scm": [
+          {
+            "id": "cert-ccm-1",
+            "name": "ccm-cert-1",
+            "expire_time": 1900000000000,
+            "exp_status": 0,
+            "timestamp": 1700000000000,
+            "bind_host": []
+          },
+          {
+            "id": "cert-ccm-2",
+            "name": "ccm-cert-2",
+            "expire_time": 1900000000000,
+            "exp_status": 0,
+            "timestamp": 1700000000000,
+            "bind_host": []
+          }
+        ]
+      },
+      "source_ips": [
+        {
+          "ips": [
+            "198.51.100.10",
+            "198.51.100.11"
+          ],
+          "update_time": 1700000000000
+        }
+      ]
+    },
+    "la-south-2": {
+      "instances": [],
+      "hosts": [
+        {
+          "id": "h-sa",
+          "hostid": "h-sa",
+          "hostname": "sa.example.com",
+          "policyid": "pol-sa",
+          "protect_status": 1,
+          "access_status": 1,
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.60",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "enterprise_project_id": "0",
+          "proxy": false,
+          "paid_type": "postPaid"
+        }
+      ],
+      "premium_hosts": [],
+      "host_details": {
+        "h-sa": {
+          "id": "h-sa",
+          "hostname": "sa.example.com",
+          "policyid": "pol-sa",
+          "protocol": "HTTPS",
+          "server": [
+            {
+              "front_protocol": "HTTPS",
+              "back_protocol": "HTTPS",
+              "address": "203.0.113.60",
+              "port": 443,
+              "type": "ipv4"
+            }
+          ],
+          "protect_status": 1,
+          "access_status": 1,
+          "enterprise_project_id": "0",
+          "tls": "TLS v1.2",
+          "certificateid": "cert-ccm-3"
+        }
+      },
+      "premium_host_details": {},
+      "policies": [
+        {
+          "id": "pol-sa",
+          "name": "sa-policy",
+          "level": 2,
+          "action": {
+            "category": "block"
+          },
+          "options": {
+            "webattack": true,
+            "cc": true,
+            "custom": true,
+            "whiteblackip": true,
+            "geoip": true,
+            "antileakage": true,
+            "privacy": true,
+            "antitamper": false,
+            "anticrawler": false
+          },
+          "hosts": [
+            "h-sa"
+          ],
+          "bind_host": [
+            {
+              "id": "h-sa",
+              "hostname": "h-sa"
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "cc": {
+          "pol-sa": [
+            {
+              "id": "cc-sa",
+              "policyid": "pol-sa",
+              "status": 1,
+              "action": {
+                "category": "block"
+              }
+            }
+          ]
+        },
+        "custom": {
+          "pol-sa": [
+            {
+              "id": "cus-sa",
+              "policyid": "pol-sa",
+              "status": 1
+            }
+          ]
+        },
+        "whiteblackip": {
+          "pol-sa": [
+            {
+              "id": "whi-sa",
+              "policyid": "pol-sa",
+              "status": 1
+            }
+          ]
+        },
+        "geoip": {
+          "pol-sa": [
+            {
+              "id": "geo-sa",
+              "policyid": "pol-sa",
+              "status": 1
+            }
+          ]
+        },
+        "antileakage": {
+          "pol-sa": [
+            {
+              "id": "ant-sa",
+              "policyid": "pol-sa",
+              "status": 1
+            }
+          ]
+        },
+        "privacy": {
+          "pol-sa": [
+            {
+              "id": "pri-sa",
+              "policyid": "pol-sa",
+              "status": 1
+            }
+          ]
+        }
+      },
+      "lts": {
+        "0": {
+          "id": "lts-b",
+          "enabled": true,
+          "lts_id_info": {
+            "lts_group_id": "lg-b",
+            "lts_access_stream_id": "ls-b-a"
+          }
+        }
+      },
+      "notice_configs": [],
+      "certificates": {
+        "waf": [],
+        "scm": [
+          {
+            "id": "cert-ccm-3",
+            "name": "ccm-cert-3",
+            "expire_time": 1900000000000,
+            "exp_status": 0,
+            "timestamp": 1700000000000,
+            "bind_host": []
+          }
+        ]
+      },
+      "source_ips": [
+        {
+          "ips": [
+            "198.51.100.20"
+          ],
+          "update_time": 1700000000000
+        }
+      ]
+    }
+  },
+  "ecs_instances": [
+    {
+      "id": "i-shop",
+      "name": "shop-origin",
+      "region": "ap-southeast-1",
+      "status": "ACTIVE",
+      "public_ip": "203.0.113.10",
+      "vpc_id": "vpc-1",
+      "security_groups": {
+        "sg-shop": "shop-sg"
+      }
+    },
+    {
+      "id": "i-blog",
+      "name": "blog-origin",
+      "region": "ap-southeast-1",
+      "status": "ACTIVE",
+      "public_ip": "203.0.113.20",
+      "vpc_id": "vpc-1",
+      "security_groups": {
+        "sg-open": "open-sg"
+      }
+    },
+    {
+      "id": "i-api",
+      "name": "api-origin",
+      "region": "ap-southeast-1",
+      "status": "ACTIVE",
+      "public_ip": "203.0.113.30",
+      "vpc_id": "vpc-1",
+      "security_groups": {
+        "sg-partial": "partial-sg"
+      }
+    },
+    {
+      "id": "i-sa",
+      "name": "sa-origin",
+      "region": "la-south-2",
+      "status": "ACTIVE",
+      "public_ip": "203.0.113.60",
+      "vpc_id": "vpc-1",
+      "security_groups": {
+        "sg-sa": "sa-sg"
+      }
+    },
+    {
+      "id": "i-private",
+      "name": "private-only",
+      "region": "ap-southeast-1",
+      "status": "ACTIVE",
+      "public_ip": "",
+      "vpc_id": "vpc-1",
+      "security_groups": {
+        "sg-shop": "shop-sg"
+      }
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "sg-shop",
+      "name": "shop-sg",
+      "region": "ap-southeast-1",
+      "vpc_id": "vpc-1",
+      "rules": [
+        {
+          "id": "r1",
+          "direction": "ingress",
+          "action": "allow",
+          "protocol": "tcp",
+          "ethertype": "IPv4",
+          "port_range_min": 443,
+          "port_range_max": 443,
+          "remote_ip_prefix": "198.51.100.0/24"
+        },
+        {
+          "id": "r1b",
+          "direction": "ingress",
+          "action": "allow",
+          "protocol": "tcp",
+          "ethertype": "IPv4",
+          "port_range_min": 22,
+          "port_range_max": 22,
+          "remote_ip_prefix": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "id": "sg-open",
+      "name": "open-sg",
+      "region": "ap-southeast-1",
+      "vpc_id": "vpc-1",
+      "rules": [
+        {
+          "id": "r2",
+          "direction": "ingress",
+          "action": "allow",
+          "protocol": "tcp",
+          "ethertype": "IPv4",
+          "port_range_min": 80,
+          "port_range_max": 80,
+          "remote_ip_prefix": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "id": "sg-partial",
+      "name": "partial-sg",
+      "region": "ap-southeast-1",
+      "vpc_id": "vpc-1",
+      "rules": [
+        {
+          "id": "r3",
+          "direction": "ingress",
+          "action": "allow",
+          "protocol": "tcp",
+          "ethertype": "IPv4",
+          "port_range_min": 443,
+          "port_range_max": 443,
+          "remote_ip_prefix": "198.51.100.10/32"
+        }
+      ]
+    },
+    {
+      "id": "sg-sa",
+      "name": "sa-sg",
+      "region": "la-south-2",
+      "vpc_id": "vpc-1",
+      "rules": [
+        {
+          "id": "r4",
+          "direction": "ingress",
+          "action": "allow",
+          "protocol": "tcp",
+          "ethertype": "IPv4",
+          "port_range_min": 443,
+          "port_range_max": 443,
+          "remote_ip_prefix": "198.51.100.0/24"
+        }
+      ]
+    }
+  ]
+}

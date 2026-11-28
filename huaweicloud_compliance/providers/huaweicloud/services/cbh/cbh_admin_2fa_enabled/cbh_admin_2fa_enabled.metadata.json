@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbh_admin_2fa_enabled",
+  "CheckTitle": "Two-factor authentication is enabled for the administrators of every CBH instance",
+  "CheckType": [],
+  "ServiceName": "cbh",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "security",
+  "Description": "The **administrators** of each **Cloud Bastion Host (CBH)** instance should have **two-factor authentication (2FA)** enabled. The setting is inside the bastion host and is not exposed by the Huawei Cloud API, so the check reports `MANUAL` until the instance is recorded in `cbh_admin_2fa_confirmed_instances`.",
+  "Risk": "A bastion host is the single entry point to the managed servers. Administrator accounts protected only by a password can be taken over by phishing or password guessing, which exposes every resource behind the bastion host.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log in to the CBH instance as an administrator.\n2. Open **System** > **Authentication Settings** and enable a second factor (mobile token, SMS, e-mail or USB key) for administrators.\n3. Add the instance id to `cbh_admin_2fa_confirmed_instances` in `config/audit_config/cbh.yaml` to record the result.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable two-factor authentication for every CBH administrator account.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBH.001. The setting cannot be read through the Huawei Cloud API: the check reports PASS only for instances listed in cbh_admin_2fa_confirmed_instances and MANUAL for all others. It never reports FAIL."
+}

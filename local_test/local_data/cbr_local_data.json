@@ -1,0 +1,375 @@
+{
+  "_readme": "Base scenario for the CBR checks. ap-southeast-1 holds one vault per situation (good, weak, unknown values, replication target, no policy) and the policies of every kind. eu-west-101 is a second healthy region. ap-southeast-3: vaults cannot be listed (denied). cn-north-4: policies cannot be listed (denied). operation_protection is the IAM critical operation protection of the account (true, false or the string denied). Field names are the ones of the Huawei Cloud SDK models.",
+  "operation_protection": false,
+  "regions": {
+    "ap-southeast-1": {
+      "vaults": [
+        {
+          "id": "v-good",
+          "name": "good",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "disk",
+            "is_multi_az": true
+          },
+          "resources": [
+            {
+              "id": "vol-enc1",
+              "name": "vol-enc1",
+              "type": "OS::Cinder::Volume"
+            },
+            {
+              "id": "vol-enc2",
+              "name": "vol-enc2",
+              "type": "OS::Cinder::Volume"
+            }
+          ],
+          "locked": true
+        },
+        {
+          "id": "v-weak",
+          "name": "weak",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "disk",
+            "is_multi_az": false
+          },
+          "resources": [
+            {
+              "id": "vol-plain",
+              "name": "vol-plain",
+              "type": "OS::Cinder::Volume"
+            },
+            {
+              "id": "vol-enc1",
+              "name": "vol-enc1",
+              "type": "OS::Cinder::Volume"
+            }
+          ],
+          "locked": false
+        },
+        {
+          "id": "v-unknown",
+          "name": "unknown",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "disk"
+          },
+          "resources": [
+            {
+              "id": "vol-denied",
+              "name": "vol-denied",
+              "type": "OS::Cinder::Volume"
+            }
+          ]
+        },
+        {
+          "id": "v-replica",
+          "name": "replica",
+          "billing": {
+            "protect_type": "replication",
+            "object_type": "server",
+            "is_multi_az": false
+          },
+          "resources": [],
+          "locked": true
+        },
+        {
+          "id": "v-nopolicy",
+          "name": "nopolicy",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "server",
+            "is_multi_az": true
+          },
+          "resources": [],
+          "locked": true
+        }
+      ],
+      "policies": [
+        {
+          "id": "p-daily",
+          "name": "daily",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": 60,
+            "timezone": "UTC+08:00"
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-good"
+            }
+          ]
+        },
+        {
+          "id": "p-repl",
+          "name": "repl",
+          "enabled": true,
+          "operation_type": "replication",
+          "operation_definition": {
+            "destination_region": "eu-west-101",
+            "destination_project_id": "proj-eu",
+            "retention_duration_days": 60
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-good"
+            }
+          ]
+        },
+        {
+          "id": "p-off",
+          "name": "off",
+          "enabled": false,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": 1
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-weak"
+            }
+          ]
+        },
+        {
+          "id": "p-weekly",
+          "name": "weekly",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": 7
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=WEEKLY;BYDAY=MO;BYHOUR=2;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-unknown"
+            }
+          ]
+        },
+        {
+          "id": "p-repl-off",
+          "name": "repl-off",
+          "enabled": false,
+          "operation_type": "replication",
+          "operation_definition": {
+            "destination_region": "eu-west-101",
+            "retention_duration_days": 30
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-unknown"
+            }
+          ]
+        },
+        {
+          "id": "p-unbound-perm",
+          "name": "unbound-perm",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": -1,
+            "max_backups": -1
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": []
+        },
+        {
+          "id": "p-count",
+          "name": "count",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "max_backups": 10
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": []
+        },
+        {
+          "id": "p-badrule",
+          "name": "badrule",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": 40
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=MONTHLY;BYMONTHDAY=1"
+              ]
+            }
+          },
+          "associated_vaults": []
+        }
+      ],
+      "volumes": {
+        "vol-enc1": {
+          "id": "vol-enc1",
+          "name": "vol-enc1",
+          "encrypted": true
+        },
+        "vol-enc2": {
+          "id": "vol-enc2",
+          "name": "vol-enc2",
+          "encrypted": false,
+          "metadata": {
+            "__system__encrypted": "1"
+          }
+        },
+        "vol-plain": {
+          "id": "vol-plain",
+          "name": "vol-plain",
+          "encrypted": false
+        },
+        "vol-denied": {
+          "id": "vol-denied",
+          "name": "vol-denied",
+          "encrypted": false
+        }
+      },
+      "volumes_denied": [
+        "vol-denied"
+      ]
+    },
+    "eu-west-101": {
+      "vaults": [
+        {
+          "id": "v-eu",
+          "name": "eu",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "disk",
+            "is_multi_az": true
+          },
+          "resources": [
+            {
+              "id": "vol-eu",
+              "name": "vol-eu",
+              "type": "OS::Cinder::Volume"
+            }
+          ],
+          "locked": true
+        }
+      ],
+      "policies": [
+        {
+          "id": "p-eu",
+          "name": "eu-daily",
+          "enabled": true,
+          "operation_type": "backup",
+          "operation_definition": {
+            "retention_duration_days": 35
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-eu"
+            }
+          ]
+        },
+        {
+          "id": "p-eu-repl",
+          "name": "eu-repl",
+          "enabled": true,
+          "operation_type": "replication",
+          "operation_definition": {
+            "destination_region": "ap-southeast-1",
+            "retention_duration_days": 35
+          },
+          "trigger": {
+            "properties": {
+              "pattern": [
+                "FREQ=DAILY;INTERVAL=1;BYHOUR=6;BYMINUTE=00"
+              ]
+            }
+          },
+          "associated_vaults": [
+            {
+              "vault_id": "v-eu"
+            }
+          ]
+        }
+      ],
+      "volumes": {
+        "vol-eu": {
+          "id": "vol-eu",
+          "name": "vol-eu",
+          "encrypted": true
+        }
+      }
+    },
+    "ap-southeast-3": {
+      "vaults_denied": true,
+      "policies": []
+    },
+    "cn-north-4": {
+      "vaults": [
+        {
+          "id": "v-cn",
+          "name": "cn",
+          "billing": {
+            "protect_type": "backup",
+            "object_type": "server",
+            "is_multi_az": true
+          },
+          "resources": [],
+          "locked": true
+        }
+      ],
+      "policies_denied": true
+    }
+  }
+}

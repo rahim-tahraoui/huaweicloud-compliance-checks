@@ -1,0 +1,240 @@
+{
+  "_readme": "Local OBS data for local tests, described in plain terms (obs_local_cloud.py turns it into SDK answers). config has one entry per bucket: logging {target_bucket}, encryption {sse_algorithm}, public_access_block {flags}, acl [{grantee: owner|everyone|<user id>, permission}], policy {document or text}. A dataset that is left out is NOT configured on the bucket (the API answers 404 for encryption, block public access and policy; logging is answered empty; the ACL defaults to the owner only). denied lists datasets answered with an access error. public_status, policy_public_status and public_status_denied feed the public status calls of the existing check. Nothing here is real.",
+  "default_region": "ap-southeast-1",
+  "owner_id": "owner-0001",
+  "buckets": {
+    "bucket": [
+      {
+        "name": "obs-good",
+        "location": "ap-southeast-1"
+      },
+      {
+        "name": "obs-weak",
+        "location": "ap-southeast-1"
+      },
+      {
+        "name": "obs-unreadable",
+        "location": "ap-southeast-1"
+      },
+      {
+        "name": "obs-logs",
+        "location": "ap-southeast-1"
+      },
+      {
+        "name": "obs-public-write",
+        "location": "eu-west-101"
+      },
+      {
+        "name": "obs-ip-restricted",
+        "location": "eu-west-101"
+      },
+      {
+        "name": "obs-other-grant",
+        "location": "eu-west-101"
+      }
+    ]
+  },
+  "public_status": {
+    "obs-good": {
+      "is_public": false
+    },
+    "obs-weak": {
+      "is_public": true
+    },
+    "obs-unreadable": {
+      "is_public": false
+    },
+    "obs-logs": {
+      "is_public": false
+    },
+    "obs-public-write": {
+      "is_public": true
+    },
+    "obs-ip-restricted": {
+      "is_public": false
+    },
+    "obs-other-grant": {
+      "is_public": false
+    }
+  },
+  "policy_public_status": {
+    "obs-good": {
+      "is_public": false
+    },
+    "obs-weak": {
+      "is_public": true
+    },
+    "obs-unreadable": {
+      "is_public": false
+    },
+    "obs-ip-restricted": {
+      "is_public": false
+    }
+  },
+  "config": {
+    "obs-good": {
+      "logging": {
+        "target_bucket": "obs-logs"
+      },
+      "encryption": {
+        "sse_algorithm": "kms"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "policy": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "ID": [
+                "domain/acct:user/reader"
+              ]
+            },
+            "Action": [
+              "GetObject"
+            ],
+            "Resource": [
+              "obs-good/*"
+            ],
+            "Condition": {
+              "StringLike": {
+                "Referer": [
+                  "*.example.com"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "obs-weak": {
+      "acl": [
+        {
+          "grantee": "owner",
+          "permission": "FULL_CONTROL"
+        },
+        {
+          "grantee": "everyone",
+          "permission": "READ"
+        }
+      ],
+      "policy": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "ID": [
+                "*"
+              ]
+            },
+            "Action": [
+              "GetObject"
+            ],
+            "Resource": [
+              "obs-weak/*"
+            ]
+          }
+        ]
+      }
+    },
+    "obs-unreadable": {
+      "denied": [
+        "logging",
+        "encryption",
+        "public_access_block",
+        "acl",
+        "policy"
+      ]
+    },
+    "obs-logs": {
+      "encryption": {
+        "sse_algorithm": "AES256"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      }
+    },
+    "obs-public-write": {
+      "logging": {
+        "target_bucket": "obs-logs"
+      },
+      "encryption": {
+        "sse_algorithm": "AES256"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": false,
+        "block_public_policy": true,
+        "restrict_public_buckets": false
+      },
+      "acl": [
+        {
+          "grantee": "owner",
+          "permission": "FULL_CONTROL"
+        },
+        {
+          "grantee": "everyone",
+          "permission": "WRITE"
+        }
+      ]
+    },
+    "obs-ip-restricted": {
+      "policy": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "ID": [
+                "*"
+              ]
+            },
+            "Action": [
+              "GetObject"
+            ],
+            "Resource": [
+              "obs-ip-restricted/*"
+            ],
+            "Condition": {
+              "IpAddress": {
+                "SourceIp": [
+                  "10.0.0.0/8"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "obs-other-grant": {
+      "logging": {
+        "target_bucket": "obs-logs"
+      },
+      "encryption": {
+        "sse_algorithm": "kms"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "acl": [
+        {
+          "grantee": "owner",
+          "permission": "FULL_CONTROL"
+        },
+        {
+          "grantee": "user-0002",
+          "permission": "READ"
+        }
+      ]
+    }
+  }
+}

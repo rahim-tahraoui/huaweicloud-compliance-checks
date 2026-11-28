@@ -1,0 +1,332 @@
+{
+  "_readme": "Base scenario for the CFW checks. ap-southeast-1: a healthy firewall (fw-good), one that is running but unconfigured (fw-weak), one with half-configured settings (fw-partial: logging on without log types, alarm without topic, only disabled rules), one that is still being created (fw-creating), one whose detail calls are all denied (fw-denied) and a deleted one that must be ignored (fw-deleted). eu-west-101: a healthy firewall. ap-southeast-3: firewalls cannot be listed (denied). Field names are the ones of the Huawei Cloud SDK models.",
+  "regions": {
+    "ap-southeast-1": {
+      "firewalls": [
+        {
+          "fw_instance_id": "fw-good",
+          "fw_instance_name": "good",
+          "name": "good",
+          "status": 2,
+          "protect_objects": [
+            {
+              "object_id": "o-good-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            },
+            {
+              "object_id": "o-good-ew",
+              "object_name": "VPC Border",
+              "type": 1
+            }
+          ]
+        },
+        {
+          "fw_instance_id": "fw-weak",
+          "fw_instance_name": "weak",
+          "name": "weak",
+          "status": 2,
+          "protect_objects": [
+            {
+              "object_id": "o-weak-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            }
+          ]
+        },
+        {
+          "fw_instance_id": "fw-partial",
+          "fw_instance_name": "partial",
+          "name": "partial",
+          "status": 2,
+          "protect_objects": [
+            {
+              "object_id": "o-partial-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            }
+          ],
+          "enterprise_project_id": "eps-1"
+        },
+        {
+          "fw_instance_id": "fw-creating",
+          "fw_instance_name": "creating",
+          "name": "creating",
+          "status": 0,
+          "protect_objects": [
+            {
+              "object_id": "o-creating-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            }
+          ]
+        },
+        {
+          "fw_instance_id": "fw-denied",
+          "fw_instance_name": "denied",
+          "name": "denied",
+          "status": 2,
+          "protect_objects": [
+            {
+              "object_id": "o-denied-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            }
+          ]
+        },
+        {
+          "fw_instance_id": "fw-deleted",
+          "fw_instance_name": "deleted",
+          "name": "deleted",
+          "status": 4,
+          "protect_objects": []
+        }
+      ],
+      "log_configs": {
+        "fw-good": {
+          "fw_instance_id": "fw-good",
+          "lts_enable": 1,
+          "lts_attack_log_stream_enable": 1,
+          "lts_access_log_stream_enable": 1,
+          "lts_flow_log_stream_enable": 1
+        },
+        "fw-weak": {
+          "fw_instance_id": "fw-weak",
+          "lts_enable": 0,
+          "lts_attack_log_stream_enable": 0,
+          "lts_access_log_stream_enable": 0,
+          "lts_flow_log_stream_enable": 0
+        },
+        "fw-partial": {
+          "fw_instance_id": "fw-partial",
+          "lts_enable": 1,
+          "lts_attack_log_stream_enable": 0,
+          "lts_access_log_stream_enable": 0,
+          "lts_flow_log_stream_enable": 0
+        },
+        "fw-creating": {
+          "fw_instance_id": "fw-creating",
+          "lts_enable": 1,
+          "lts_attack_log_stream_enable": 1,
+          "lts_access_log_stream_enable": 0,
+          "lts_flow_log_stream_enable": 0
+        },
+        "fw-deleted": {
+          "fw_instance_id": "fw-deleted",
+          "lts_enable": 0,
+          "lts_attack_log_stream_enable": 0,
+          "lts_access_log_stream_enable": 0,
+          "lts_flow_log_stream_enable": 0
+        }
+      },
+      "alarm_configs": {
+        "fw-good": [
+          {
+            "alarm_id": "a-attack",
+            "name": "attack",
+            "enable_status": 1,
+            "topic_urn": "urn:smn:ap-southeast-1:123456789012:cfw-alerts",
+            "alarm_type": 0
+          },
+          {
+            "alarm_id": "a-flow",
+            "name": "flow",
+            "enable_status": 0,
+            "topic_urn": "",
+            "alarm_type": 0
+          }
+        ],
+        "fw-weak": [
+          {
+            "alarm_id": "a-attack",
+            "name": "attack",
+            "enable_status": 0,
+            "topic_urn": "",
+            "alarm_type": 0
+          }
+        ],
+        "fw-partial": [
+          {
+            "alarm_id": "a-attack",
+            "name": "attack",
+            "enable_status": 1,
+            "topic_urn": "",
+            "alarm_type": 0
+          }
+        ],
+        "fw-creating": [
+          {
+            "alarm_id": "a-attack",
+            "name": "attack",
+            "enable_status": 1,
+            "topic_urn": "urn:smn:ap-southeast-1:123456789012:cfw-alerts",
+            "alarm_type": 0
+          }
+        ],
+        "fw-deleted": []
+      },
+      "tags": {
+        "fw-good": [
+          {
+            "key": "env",
+            "value": "prod"
+          },
+          {
+            "key": "owner",
+            "value": "sec"
+          }
+        ],
+        "fw-weak": [],
+        "fw-partial": [
+          {
+            "key": "owner",
+            "value": "x"
+          }
+        ],
+        "fw-creating": [
+          {
+            "key": "env",
+            "value": "dev"
+          }
+        ],
+        "fw-deleted": []
+      },
+      "eip_counts": {
+        "o-good-ns": {
+          "eip_total": 5,
+          "eip_protected": 3
+        },
+        "o-weak-ns": {
+          "eip_total": 5,
+          "eip_protected": 0
+        },
+        "o-partial-ns": {
+          "eip_total": 2,
+          "eip_protected": 1
+        },
+        "o-creating-ns": {
+          "eip_total": 1,
+          "eip_protected": 1
+        }
+      },
+      "vpcs": {
+        "o-good-ew": {
+          "total": 2
+        }
+      },
+      "acl_rules": {
+        "o-good-ns": [
+          {
+            "rule_id": "r1",
+            "name": "r1",
+            "status": 1
+          }
+        ],
+        "o-good-ew": [
+          {
+            "rule_id": "r2",
+            "name": "r2",
+            "status": 0
+          },
+          {
+            "rule_id": "r3",
+            "name": "r3",
+            "status": 1
+          }
+        ],
+        "o-weak-ns": [],
+        "o-partial-ns": [
+          {
+            "rule_id": "r4",
+            "name": "r4",
+            "status": 0
+          },
+          {
+            "rule_id": "r5",
+            "name": "r5",
+            "status": 0
+          }
+        ],
+        "o-creating-ns": [
+          {
+            "rule_id": "r6",
+            "name": "r6",
+            "status": 1
+          }
+        ]
+      },
+      "denied": {
+        "fw-denied": [
+          "logs",
+          "alarms",
+          "tags",
+          "protection",
+          "acl"
+        ]
+      }
+    },
+    "eu-west-101": {
+      "firewalls": [
+        {
+          "fw_instance_id": "fw-eu",
+          "fw_instance_name": "eu",
+          "name": "eu",
+          "status": 2,
+          "protect_objects": [
+            {
+              "object_id": "o-eu-ns",
+              "object_name": "Internet Border",
+              "type": 0
+            }
+          ]
+        }
+      ],
+      "log_configs": {
+        "fw-eu": {
+          "fw_instance_id": "fw-eu",
+          "lts_enable": 1,
+          "lts_attack_log_stream_enable": 1,
+          "lts_access_log_stream_enable": 1,
+          "lts_flow_log_stream_enable": 1
+        }
+      },
+      "alarm_configs": {
+        "fw-eu": [
+          {
+            "alarm_id": "a-attack",
+            "name": "attack",
+            "enable_status": 1,
+            "topic_urn": "urn:smn:eu-west-101:123456789012:cfw",
+            "alarm_type": 0
+          }
+        ]
+      },
+      "tags": {
+        "fw-eu": [
+          {
+            "key": "env",
+            "value": "prod"
+          }
+        ]
+      },
+      "eip_counts": {
+        "o-eu-ns": {
+          "eip_total": 1,
+          "eip_protected": 1
+        }
+      },
+      "acl_rules": {
+        "o-eu-ns": [
+          {
+            "rule_id": "r7",
+            "name": "r7",
+            "status": 1
+          }
+        ]
+      }
+    },
+    "ap-southeast-3": {
+      "firewalls_denied": true
+    }
+  }
+}

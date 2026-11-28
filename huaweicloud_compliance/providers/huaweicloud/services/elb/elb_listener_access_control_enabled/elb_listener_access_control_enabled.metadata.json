@@ -1,0 +1,37 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_access_control_enabled",
+  "CheckTitle": "ELB listeners should have access control enabled",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **ELB listener** has an **IP whitelist or blacklist** enabled (`ipgroup.enable_ipgroup` is true and an IP group is attached).",
+  "Risk": "A listener without access control accepts connections from any address that can reach it, which widens the attack surface and makes scanning and brute-force attempts easier.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_03_0003.html",
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Open the **Listeners** tab and edit the listener.\n4. Enable **Access Control** and choose a **whitelist** or **blacklist** IP group.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable an IP address whitelist (or blacklist) on every listener and attach an IP group that contains only the addresses that need access.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.002. Set elb_listener_access_control_public_only to true in the audit config to evaluate only listeners of public load balancers."
+}

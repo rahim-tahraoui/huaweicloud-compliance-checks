@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_public_objects_blocked",
+  "CheckTitle": "OBS bucket does not allow public objects in a private bucket",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should block and ignore **public ACLs** (Block Public Access: block public ACLs and ignore public ACLs), so that objects cannot be made public in a private bucket.",
+  "Risk": "A single object with a public ACL is readable by anyone, even when the bucket itself looks private.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Block Public Access** and turn on **block public ACLs** and **ignore public ACLs**.\n4. Save the change.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Block and ignore public ACLs on every OBS bucket.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.008. Interpretation: public objects are kept out of a bucket by the two Block Public Access settings for ACLs. Objects are not listed one by one. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

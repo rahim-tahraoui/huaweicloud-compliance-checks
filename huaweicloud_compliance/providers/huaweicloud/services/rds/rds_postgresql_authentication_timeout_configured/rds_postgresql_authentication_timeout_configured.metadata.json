@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "rds_postgresql_authentication_timeout_configured",
+  "CheckTitle": "RDS for PostgreSQL client authentication timeout is configured",
+  "CheckType": [],
+  "ServiceName": "rds",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "database",
+  "Description": "The **authentication_timeout** parameter of **RDS for PostgreSQL** must be between 1 second and the maximum set with `rds_postgresql_authentication_timeout_max_seconds` (default 60).",
+  "Risk": "A long authentication timeout lets clients keep half-open connections for a long time, which helps denial of service and brute force attempts.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Relational Database Service** and select the instance.\n3. Open **Parameters** and set **authentication_timeout** to a value within the allowed range.\n4. Save the change.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Set authentication_timeout to a short value on every RDS for PostgreSQL instance.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.RDSforPostgreSQL.005. The maximum is configurable. A parameter that cannot be read, or whose value is not a number, reports MANUAL."
+}

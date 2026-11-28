@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_vault_multi_az_enabled",
+  "CheckTitle": "CBR vaults store backups in multiple availability zones",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "Every **CBR vault** should be a **multi-AZ vault**, so that the backups stay available when one availability zone fails.",
+  "Risk": "Backups in a single availability zone are unavailable when that zone fails, which delays the recovery.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Create a vault with the **Multi-AZ** option.\n3. Move the protected resources to the new vault.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use multi-AZ vaults for backups.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.005. The multi-AZ attribute is chosen when the vault is created and cannot be changed afterwards. A vault for which the API does not return it reports MANUAL."
+}

@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_user_login_protection_enabled",
+  "CheckTitle": "Login protection is enabled for IAM users",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "**Login protection** asks an IAM user for a second verification (virtual MFA device, SMS or email) after the password at sign-in. It should be enabled for every enabled IAM user.",
+  "Risk": "Without **login protection**, a stolen password alone is enough to sign in to the console, leading to unauthorized access.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-iam/iam_01_0012.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateLoginProtect --user_id=<user_id> --login_protect.enabled=true --login_protect.verification_method=vmfa",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as an administrator.\\n2. Open **IAM > Users**, select the user and open **Security Settings**.\\n3. Enable **Login Protection** and choose the verification method.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable login protection (preferably with a virtual MFA device) for all IAM users.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.009. Disabled users are skipped; a user that has no login protection record is reported as FAIL."
+}

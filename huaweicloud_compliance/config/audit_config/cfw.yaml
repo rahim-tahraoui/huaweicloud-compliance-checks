@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# CFW audit configuration
+#
+# Parameters read by the CFW checks. The CFW service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+#   cfw_tags_configured -> cfw_required_tag_keys
+#
+# Every other CFW check works without any input.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: cfw_tags_configured   (Huawei baseline: HC.CFW.005)
+  # Tag keys every CFW firewall must have. With an empty list a firewall passes
+  # when it has at least one tag.
+  # Accepts: a list of tag keys.
+  cfw_required_tag_keys: []

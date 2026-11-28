@@ -1,0 +1,37 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_public_http_without_https",
+  "CheckTitle": "Public ELB HTTP listeners should redirect to HTTPS",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **HTTP** listeners on internet-facing **Elastic Load Balancers** redirect to an **HTTPS** listener instead of serving traffic in clear text.",
+  "Risk": "An internet-facing **HTTP** listener without an HTTPS redirect exposes traffic, credentials and session cookies to interception and tampering.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0018.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Create an **HTTPS listener** with a valid certificate.\n4. On the HTTP listener add a forwarding policy that **redirects to the HTTPS listener**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Add an L7 forwarding policy that redirects HTTP listeners to an HTTPS listener, or replace the HTTP listener with an HTTPS one.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption",
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

@@ -1,0 +1,5 @@
+# Audit config used by the local KMS tests, like the file you would pass with --config-file.
+# domain-partner is a trusted account for the grants in kms_local_data.json.
+huaweicloud:
+  kms_allowed_key_specs: [AES_256, RSA_3072, RSA_4096, EC_P384]
+  kms_trusted_account_ids: [domain-partner]

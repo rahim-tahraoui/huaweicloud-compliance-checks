@@ -1,0 +1,39 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_encrypted_protocol",
+  "CheckTitle": "ELB listeners should use HTTPS or TLS",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **ELB listeners** use an encrypted protocol (**HTTPS**, **TLS** or **QUIC**). HTTP listeners that only redirect to an HTTPS listener are accepted.",
+  "Risk": "Traffic on HTTP, TCP or UDP listeners is sent in clear text. Attackers on the path can read or change it, which leads to data leakage, tampering and man-in-the-middle attacks.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_0800.html",
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_02000.html",
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_1001.html",
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_1002.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Add an **HTTPS** or **TLS** listener with a certificate.\n4. Replace plain listeners, or add a forwarding policy that redirects HTTP to HTTPS.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use HTTPS or TLS listeners with a valid certificate and redirect HTTP listeners to HTTPS.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.005. Plain TCP/UDP listeners are reported too; change elb_listener_encrypted_protocols in the audit config if they are intentional."
+}

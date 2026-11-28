@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "rds_sqlserver_instance_tags_configured",
+  "CheckTitle": "RDS for SQL Server instances have tags",
+  "CheckType": [],
+  "ServiceName": "rds",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "database",
+  "Description": "**RDS for SQL Server** instances should have **tags**, so that ownership, cost and environment are known. With `rds_required_tag_keys` set, every listed key must be present; otherwise one tag is enough.",
+  "Risk": "Untagged databases are hard to attribute to an owner, which slows down incident response and clean-up.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Relational Database Service** and select the instance.\n3. Open **Tags** and add the tags your organization requires.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Tag every RDS for SQL Server instance.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.RDSforSQLServer.028. Only instances are evaluated. An instance for which the API does not return tags reports MANUAL."
+}

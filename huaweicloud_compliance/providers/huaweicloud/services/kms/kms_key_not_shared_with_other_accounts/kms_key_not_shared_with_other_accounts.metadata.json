@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "kms_key_not_shared_with_other_accounts",
+  "CheckTitle": "KMS keys are not shared with untrusted accounts through grants",
+  "CheckType": [],
+  "ServiceName": "kms",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "security",
+  "Description": "A **KMS key** cannot be made public, but a **grant** can give another **account** the right to use it (encrypt, decrypt, create data keys). Grants to accounts other than the key's own and those listed in `kms_trusted_account_ids` are reported. Grants to users of the key's own account are fine. Default master keys and keys waiting for deletion are not evaluated.",
+  "Risk": "A grant to an account you do not control lets that account decrypt your data and create data keys. If the other account is compromised or the grant is forgotten, your encrypted data is exposed.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud KMS RetireGrant --body.key_id=<key_id> --body.grant_id=<grant_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Data Encryption Workshop > Key Management Service** and open the key.\\n3. Open the **Grants** tab.\\n4. **Retire** the grants to accounts that should not have access.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Retire grants to accounts you do not trust and list the accounts you do trust in the audit config.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.DEW.007. KMS has no resource policy, so a key cannot be 'public'; the exposure that exists is a grant to another account (grantee type domain). Trusted accounts are set with kms_trusted_account_ids. Reports MANUAL when the grants of a key or the keys themselves cannot be read."
+}

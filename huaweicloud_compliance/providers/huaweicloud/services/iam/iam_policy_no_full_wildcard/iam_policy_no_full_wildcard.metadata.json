@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_policy_no_full_wildcard",
+  "CheckTitle": "No custom policy allows *:* permissions",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "A **custom policy** must not allow **all actions on all resources** (`Action: *` with `Resource: *`). This is equivalent to administrator permissions.",
+  "Risk": "A policy that allows `*:*` gives its holders full control of the account, defeating **least privilege**.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM DeleteCustomPolicy --role_id=<policy_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Permissions > Policies/Roles** and find custom policies.\\n3. Edit the policy so that actions and resources are specific, or delete it.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Replace wildcard custom policies with policies that list only the required actions and resources.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.014. Allow statements only; a statement without a Resource counts as all resources, and a statement with a Condition is still reported. Custom policies are evaluated; no finding is produced when the account has none."
+}

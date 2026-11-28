@@ -1,0 +1,37 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_loadbalancer_multi_az",
+  "CheckTitle": "ELB load balancers should be deployed in multiple AZs",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **ELB load balancer** is deployed in at least **two availability zones** (`availability_zone_list`).",
+  "Risk": "A load balancer in a single AZ becomes unavailable when that AZ fails, which interrupts every service behind it.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_fz_0004.html",
+    "https://support.huaweicloud.com/intl/en-us/productdesc-elb/en-us_topic_0287737145.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Edit the basic configuration and add at least one more **AZ**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Deploy load balancers in two or more availability zones.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.009. Load balancers for which the API returns no AZ list are skipped."
+}

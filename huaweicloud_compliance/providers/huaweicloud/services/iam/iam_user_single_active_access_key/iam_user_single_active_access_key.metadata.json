@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_user_single_active_access_key",
+  "CheckTitle": "IAM users have at most one active access key",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "An IAM user should have **only one active access key** at a time. A second key is acceptable only for a short rotation window.",
+  "Risk": "Several active keys are harder to track and rotate, and increase the chance that one of them leaks unnoticed.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdatePermanentAccessKey --access=<access_key> --user_id=<user_id> --status=inactive",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Users**, select the user and open **Security Settings > Access Keys**.\\n3. Disable or delete the extra keys.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Keep a single active access key per user and delete unused keys.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.013. Only active keys are counted. Reports MANUAL for a user whose keys cannot be read."
+}

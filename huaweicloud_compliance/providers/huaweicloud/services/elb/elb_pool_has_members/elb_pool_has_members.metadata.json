@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_pool_has_members",
+  "CheckTitle": "ELB backend pools should have members",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **ELB backend pool** contains at least one **member** (backend server).",
+  "Risk": "A pool without members cannot serve traffic, so listeners and policies that rely on it return errors and the configuration is likely stale.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_bs_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the backend server group.\n3. Add backend servers, or delete the unused group.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Add backend servers to the pool or delete pools that are no longer used.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

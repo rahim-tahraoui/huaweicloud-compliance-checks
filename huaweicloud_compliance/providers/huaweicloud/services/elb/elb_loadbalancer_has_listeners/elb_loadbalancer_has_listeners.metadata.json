@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_loadbalancer_has_listeners",
+  "CheckTitle": "ELB load balancers should have at least one listener",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **Elastic Load Balancer** has at least one **listener**. A load balancer without listeners does not serve any traffic.",
+  "Risk": "An idle load balancer is still billed and still holds a private or public address, which adds cost and leaves an unused entry point in the inventory.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance**.\n3. Review load balancers without listeners.\n4. Add a **listener**, or delete the load balancer if it is no longer needed.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Add the missing listener or delete load balancers that are no longer used.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

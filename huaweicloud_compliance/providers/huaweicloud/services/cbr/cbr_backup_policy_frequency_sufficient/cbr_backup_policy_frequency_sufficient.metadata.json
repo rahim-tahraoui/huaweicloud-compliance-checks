@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_backup_policy_frequency_sufficient",
+  "CheckTitle": "CBR backup policies run at or above the minimum frequency",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "A **CBR backup policy** should run **at least as often** as the minimum frequency: the longest time between two scheduled backups must not exceed `cbr_backup_max_interval_hours` (default **24** hours).",
+  "Risk": "A policy that runs rarely leaves a long window of data that cannot be restored after an incident.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Open **Policies** and edit the backup policy.\n3. Schedule the backup at least as often as required.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Schedule every backup policy at least as often as your recovery point objective.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.007. Input: cbr_backup_max_interval_hours in config/audit_config/cbr.yaml. Disabled policies are skipped. A schedule that cannot be read reports MANUAL."
+}

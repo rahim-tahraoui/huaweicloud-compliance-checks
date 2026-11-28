@@ -1,0 +1,12 @@
+# Audit config used by the local WAF tests, like the file you would pass with --config-file.
+# The values below are the defaults written out, so a run shows how the inputs look.
+huaweicloud:
+  waf_evaluate_unbound_policies: false
+  waf_lts_required_streams: [access, attack]
+  waf_require_domain_access: true
+  waf_required_rule_types: [cc, custom, whiteblackip, geoip, antileakage, privacy]
+  waf_min_rule_types_configured: 1
+  waf_cc_accept_log_only: false
+  waf_alarm_notice_classes: []
+  waf_min_tls_version: "1.2"
+  waf_origin_require_waf_ips_allowed: true

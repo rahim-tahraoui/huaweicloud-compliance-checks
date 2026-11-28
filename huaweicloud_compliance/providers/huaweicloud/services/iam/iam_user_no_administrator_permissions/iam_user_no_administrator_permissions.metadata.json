@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_user_no_administrator_permissions",
+  "CheckTitle": "No IAM user has administrator permissions",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "IAM users should not hold **administrator permissions** (for example **Tenant Administrator**), whether granted directly or through a user group. Administrator permissions are limited to the account owner and a few break-glass identities. The permissions treated as administrator are listed in `iam_admin_permissions`.",
+  "Risk": "An IAM user with **administrator permissions** can read, change and delete every resource and manage other identities. A compromised administrator user is equivalent to a compromised root account.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM KeystoneRemoveUserFromGroup --group_id=<admin_group_id> --user_id=<user_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > User Groups** and review groups that have the administrator permission.\\n3. Remove users from those groups, or replace the permission with least-privilege policies.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Remove administrator permissions from IAM users and grant least-privilege permissions through user groups.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.003. Change the list of administrator permissions with iam_admin_permissions in the audit config. The root user is not evaluated. Reports MANUAL when the authorization records or groups cannot be read, and for users without an administrator finding when some group member lists cannot be read."
+}

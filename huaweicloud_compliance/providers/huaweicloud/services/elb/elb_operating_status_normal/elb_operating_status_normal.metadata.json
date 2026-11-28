@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_operating_status_normal",
+  "CheckTitle": "ELB load balancers should have a normal operating status",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **Elastic Load Balancer** instances report an `operating_status` of `ONLINE`.",
+  "Risk": "A load balancer that is not `ONLINE` (for example `FROZEN` or `OFFLINE`) is not serving traffic, which indicates an outage or an account/billing problem.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_lb_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance**.\n3. Check the **status** of each load balancer.\n4. Resolve the cause (frozen account, abnormal backend, admin state) or delete unused instances.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Investigate load balancers whose operating status is not ONLINE and restore them or remove them if unused.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

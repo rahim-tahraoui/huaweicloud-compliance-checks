@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------------
+# CBH audit configuration
+#
+# Parameters read by the CBH checks. The CBH service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+#   cbh_admin_2fa_enabled -> cbh_admin_2fa_confirmed_instances
+#
+# cbh_cloud_eye_enabled needs no input.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: cbh_admin_2fa_enabled   (Huawei baseline: HC.CBH.001)
+  # Two-factor authentication of the CBH administrators is a setting inside the bastion host
+  # that the Huawei Cloud API does not expose, so a scan cannot read it. After you checked it
+  # in the CBH console (System > Authentication settings), list the instance here: the check
+  # then reports PASS for it. An instance that is not listed is reported as MANUAL.
+  # Accepts: a list of CBH instance ids, server ids or instance names.
+  cbh_admin_2fa_confirmed_instances: []

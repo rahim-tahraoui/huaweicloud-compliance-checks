@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_has_default_pool",
+  "CheckTitle": "ELB listeners should have a backend pool or forwarding policy",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **ELB listener** has a default backend pool (`default_pool_id`) or at least one enabled **forwarding policy** (redirect to a pool, a listener or a URL, or a fixed response).",
+  "Risk": "A listener with no backend pool and no forwarding policy accepts connections but cannot serve them, which causes errors for clients and usually means the configuration is unfinished or stale.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the listener.\n3. Set a **default backend server group**, or add a **forwarding policy**.\n4. Delete the listener if it is no longer used.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Associate a backend pool with the listener, add a forwarding policy, or delete listeners that are not needed.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

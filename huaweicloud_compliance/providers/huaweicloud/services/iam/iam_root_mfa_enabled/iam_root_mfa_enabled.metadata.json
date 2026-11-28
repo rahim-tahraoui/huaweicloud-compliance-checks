@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_root_mfa_enabled",
+  "CheckTitle": "MFA is enabled for the root account",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "critical",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "The **root** (account owner) user should be protected by **multi-factor authentication**. The check passes when a **virtual MFA device** is bound to the root user, or when **login protection** with a virtual MFA device is enabled for it.",
+  "Risk": "Without **MFA**, a stolen or guessed root password gives an attacker full control of the account, harming **confidentiality**, **integrity** and **availability**.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-iam/iam_01_0012.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateLoginProtect --user_id=<root_user_id> --login_protect.enabled=true --login_protect.verification_method=vmfa",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account owner.\\n2. Open **Account Settings > Security Settings**.\\n3. Bind a **virtual MFA device** and enable it for **login verification**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Bind a virtual MFA device to the root account and require it at login.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.002. Needs the root user id (see iam_root_user_id in the audit config). SMS and email verification are not counted as MFA devices. Reports MANUAL when the root user cannot be identified or MFA data cannot be read."
+}

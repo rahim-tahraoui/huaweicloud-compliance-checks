@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_public_read_blocked",
+  "CheckTitle": "OBS bucket does not allow public read access",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** must not allow **public read access**, neither through the bucket **ACL** (read or full control for everyone) nor through a bucket **policy** that allows read actions for any principal.",
+  "Risk": "Public read access exposes every object of the bucket to anyone on the internet.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Permissions** and remove every public read grant from the ACL.\n4. Remove or restrict every bucket policy statement that allows read actions for all principals.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Remove public read grants from the ACL and the bucket policy.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.013. A policy statement with a condition other than Referer (for example the source IP) does not count as public. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

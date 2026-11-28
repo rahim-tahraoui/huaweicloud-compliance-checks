@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cfw_protection_policies_configured",
+  "CheckTitle": "Protection policies are configured in CFW",
+  "CheckType": [],
+  "ServiceName": "cfw",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Every object that **Cloud Firewall (CFW)** protects (Internet border, VPC border) should have at least one **enabled access control rule**, so that traffic is actually filtered by policy.",
+  "Risk": "A firewall without enabled rules only applies the default behaviour and does not enforce your access policy.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Firewall**.\n2. Open **Access Control** > **Access Policies**.\n3. Add rules for the protected object and make sure they are enabled.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Configure and enable access control rules for every protected object.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CFW.004. A protected object whose rules could not be read reports MANUAL unless another object is proven to have no enabled rule."
+}

@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_recommended_security_policy",
+  "CheckTitle": "ELB HTTPS and TLS listeners should use a recommended security policy",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **HTTPS and TLS listeners** use a **recommended security policy**: one that allows only **TLS 1.2 and later** (for example `tls-1-2`, `tls-1-2-strict`, `tls-1-2-fs`, `tls-1-2-fs-with-1-3`, `tls-1-2-strict-no-cbc`), or a custom policy limited to TLS 1.2 and 1.3.",
+  "Risk": "Policies that still allow TLS 1.0 or 1.1, such as `tls-1-0-with-1-3` and `hybrid-policy-1-0`, expose connections to downgrade and man-in-the-middle attacks.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/api-elb/module_security_policies.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the listener.\n3. Edit the listener and set the **security policy** to a TLS 1.2 (or later) policy.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Select a recommended security policy for every HTTPS and TLS listener, or a custom policy that allows only TLS 1.2 and TLS 1.3.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.012. Stricter than elb_listener_weak_tls_policy, which only rejects policies it knows to be weak. Change the list with elb_recommended_security_policies in the audit config."
+}

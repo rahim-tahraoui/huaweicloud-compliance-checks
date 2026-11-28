@@ -1,0 +1,90 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/rds_local_data.json, worked out by hand. A resource that is missing here is expected to be SKIPPED (no finding) by that check, for example a MariaDB instance for every engine specific check. Statuses that need a different scenario are covered by VARIANTS in test_rds_checks_local_data.py.",
+  "rds_backup_enabled": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "PASS",
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "PASS",
+    "rds-pg-missing-params": "PASS",
+    "rds-sqlserver-tagged": "PASS",
+    "rds-sqlserver-untagged": "FAIL",
+    "rds-sqlserver-unknown-tags": "PASS",
+    "rds-mariadb": "PASS"
+  },
+  "rds_instance_disk_encryption": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "PASS",
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "PASS",
+    "rds-pg-missing-params": "FAIL",
+    "rds-sqlserver-tagged": "PASS",
+    "rds-sqlserver-untagged": "FAIL",
+    "rds-sqlserver-unknown-tags": "FAIL",
+    "rds-mariadb": "PASS"
+  },
+  "rds_public_access": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "PASS",
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "PASS",
+    "rds-pg-noparams": "PASS",
+    "rds-pg-missing-params": "PASS",
+    "rds-sqlserver-tagged": "PASS",
+    "rds-sqlserver-untagged": "PASS",
+    "rds-sqlserver-unknown-tags": "PASS",
+    "rds-mariadb": "PASS"
+  },
+  "rds_mysql_ssl_enabled": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "MANUAL"
+  },
+  "rds_mysql_audit_log_enabled": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "MANUAL"
+  },
+  "rds_postgresql_audit_log_enabled": {
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "MANUAL",
+    "rds-pg-missing-params": "MANUAL"
+  },
+  "rds_audit_log_enabled": {
+    "rds-mysql-good": "PASS",
+    "rds-mysql-weak": "FAIL",
+    "rds-mysql-unreadable": "MANUAL",
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "MANUAL",
+    "rds-pg-missing-params": "MANUAL"
+  },
+  "rds_postgresql_default_port_not_used": {
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "MANUAL",
+    "rds-pg-missing-params": "PASS"
+  },
+  "rds_postgresql_authentication_timeout_configured": {
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "MANUAL",
+    "rds-pg-missing-params": "MANUAL"
+  },
+  "rds_postgresql_password_encryption_secure": {
+    "rds-pg-good": "PASS",
+    "rds-pg-weak": "FAIL",
+    "rds-pg-noparams": "MANUAL",
+    "rds-pg-missing-params": "MANUAL"
+  },
+  "rds_sqlserver_instance_tags_configured": {
+    "rds-sqlserver-tagged": "PASS",
+    "rds-sqlserver-untagged": "FAIL",
+    "rds-sqlserver-unknown-tags": "MANUAL"
+  }
+}

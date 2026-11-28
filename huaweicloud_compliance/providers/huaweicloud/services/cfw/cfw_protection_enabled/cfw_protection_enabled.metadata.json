@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cfw_protection_enabled",
+  "CheckTitle": "CFW is enabled to check and protect network traffic",
+  "CheckType": [],
+  "ServiceName": "cfw",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "**Cloud Firewall (CFW)** should be **running** and **protect network traffic**: the firewall must be running and protect at least one **EIP** (Internet border) or **VPC** (VPC border). When the audited regions have no firewall, one account finding fails.",
+  "Risk": "A firewall that is not running, or that protects nothing, lets traffic reach the workloads unchecked.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Firewall**.\n2. Buy or start a firewall.\n3. Turn on protection for the EIPs (Internet border) and add the VPCs (VPC border) to protect.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Run Cloud Firewall and enable protection for your EIPs and VPCs.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CFW.002. Deleted firewalls are ignored."
+}

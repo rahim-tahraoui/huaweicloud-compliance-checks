@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_event_alarm_notification_enabled",
+  "CheckTitle": "WAF event alarm notification is enabled",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "WAF should send **alarm notifications** for protection events to a **Simple Message Notification (SMN)** topic. At least one notification must be enabled and have a topic. With `waf_alarm_notice_classes` set, only notifications of those classes count.",
+  "Risk": "Without an alarm notification, attacks that WAF blocks or detects go unnoticed until someone reads the logs, which delays the response to an ongoing attack.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF CreateAlertNotice --name=<name> --enabled=true --topic_urn=<smn_topic_urn> --sendfreq=5 --times=1",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Settings > Alarm Notifications** (or **Events > Alarm Notification**).\\n4. Enable the notification and select an SMN **topic**.\\n5. Click **OK**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable alarm notification for WAF events with an SMN topic.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.007. Evaluated per region where WAF is used. The class names of notifications are not documented by the SDK, so waf_alarm_notice_classes is empty by default (any enabled notification with a topic counts). Reports MANUAL when notifications cannot be read."
+}

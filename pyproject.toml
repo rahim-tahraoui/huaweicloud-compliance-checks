@@ -1,0 +1,74 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling>=1.27.0"]
+
+[dependency-groups]
+dev = [
+  "black>=24.0.0",
+  "flake8>=7.0.0",
+  "freezegun>=1.5.1",
+  "mock>=5.2.0",
+  "pytest>=8.0.0",
+  "pytest-cov>=6.0.0",
+  "pytest-env>=1.1.5",
+  "pytest-xdist>=3.6.1"
+]
+
+# https://peps.python.org/pep-0621/
+[project]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13"
+]
+dependencies = [
+  "alive-progress==3.3.0",
+  "colorama==0.4.6",
+  "esdk-obs-python==3.26.6",
+  "huaweicloudsdkcbh==3.1.223",
+  "huaweicloudsdkcbr==3.1.223",
+  "huaweicloudsdkces==3.1.223",
+  "huaweicloudsdkcfw==3.1.223",
+  "huaweicloudsdkcore==3.1.223",
+  "huaweicloudsdkcts==3.1.204",
+  "huaweicloudsdkecs==3.1.204",
+  "huaweicloudsdkelb==3.1.204",
+  "huaweicloudsdkevs==3.1.204",
+  "huaweicloudsdkiam==3.1.204",
+  "huaweicloudsdkkms==3.1.204",
+  "huaweicloudsdkobs==3.1.204",
+  "huaweicloudsdkrds==3.1.204",
+  "huaweicloudsdksmn==3.1.204",
+  "huaweicloudsdkvpc==3.1.204",
+  "huaweicloudsdkwaf==3.1.204",
+  "jsonschema==4.23.0",
+  "markdown==3.10.2",
+  "markupsafe==3.0.3",
+  "py-ocsf-models==0.10.0",
+  "pydantic==2.12.5",
+  "pytz==2025.1",
+  "pyyaml==6.0.3",
+  "tabulate==0.9.0",
+  "uuid6==2024.7.10"
+]
+description = "Huawei Cloud RDS compliance checks."
+license = {text = "Apache-2.0"}
+maintainers = [{name = "Huawei Cloud Compliance Checks maintainers"}]
+name = "huaweicloud-compliance-rds"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+version = "1.0.0"
+
+[project.scripts]
+huaweicloud-compliance = "huaweicloud_compliance.__main__:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["huaweicloud_compliance"]
+
+[tool.hatch.build.targets.wheel]
+include = ["huaweicloud_compliance"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

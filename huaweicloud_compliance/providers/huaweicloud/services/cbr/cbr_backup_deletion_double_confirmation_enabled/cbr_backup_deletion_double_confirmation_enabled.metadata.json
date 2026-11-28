@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_backup_deletion_double_confirmation_enabled",
+  "CheckTitle": "Critical operation protection (double confirmation) is enabled to prevent accidental backup deletion",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "security",
+  "Description": "**Critical operation protection** should be enabled for the account so that critical CBR operations, such as **deleting a backup**, need a **second confirmation** (a verification code).",
+  "Risk": "Without a second confirmation, a mistaken click or a compromised user can delete backups immediately and the data can no longer be restored.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **IAM**.\n2. Open **Security Settings** > **Critical Operations**.\n3. Enable **Critical Operation Protection** and choose the verification method.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable critical operation protection for the account.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.002. The setting is an account level IAM setting, read with the IAM operation protection policy; the check returns one finding for the account."
+}

@@ -1,0 +1,53 @@
+{
+  "_readme": "Expected status per check and key for the base scenario in local_data/kms_local_data.json (with local_data/kms_local_audit_config.yaml as the user config), worked out by hand from the scenarios. A key that is missing here is expected to be SKIPPED by that check: keys that cannot be rotated (asymmetric, imported, default or pending) by kms_key_rotation_enabled, keys waiting for deletion by kms_key_algorithm_secure, and default or pending keys by kms_key_not_shared_with_other_accounts. Statuses that need a different scenario are covered by VARIANTS in test_kms_checks_local_data.py.",
+  "kms_key_algorithm_secure": {
+    "k-default": "PASS",
+    "k-ec256": "FAIL",
+    "k-grants-err": "PASS",
+    "k-ext": "PASS",
+    "k-sym-norot": "PASS",
+    "k-sym-rot": "PASS",
+    "k-rot-err": "PASS",
+    "k-rsa2048": "FAIL",
+    "k-rsa4096": "PASS",
+    "k-sm4": "FAIL",
+    "k-b-aes": "PASS",
+    "k-b-sm2": "FAIL"
+  },
+  "kms_key_not_shared_with_other_accounts": {
+    "k-ec256": "PASS",
+    "k-grants-err": "MANUAL",
+    "k-ext": "PASS",
+    "k-sym-norot": "PASS",
+    "k-sym-rot": "PASS",
+    "k-rot-err": "PASS",
+    "k-rsa2048": "FAIL",
+    "k-rsa4096": "PASS",
+    "k-sm4": "PASS",
+    "k-b-aes": "PASS",
+    "k-b-sm2": "PASS"
+  },
+  "kms_key_rotation_enabled": {
+    "k-sym-rot": "PASS",
+    "k-sym-norot": "FAIL",
+    "k-sm4": "FAIL",
+    "k-grants-err": "PASS",
+    "k-b-aes": "PASS",
+    "k-rot-err": "MANUAL"
+  },
+  "kms_key_not_pending_deletion": {
+    "k-sym-rot": "PASS",
+    "k-sym-norot": "PASS",
+    "k-sm4": "PASS",
+    "k-rsa2048": "PASS",
+    "k-rsa4096": "PASS",
+    "k-ec256": "PASS",
+    "k-ext": "PASS",
+    "k-default": "PASS",
+    "k-pending": "FAIL",
+    "k-grants-err": "PASS",
+    "k-b-aes": "PASS",
+    "k-b-sm2": "PASS",
+    "k-rot-err": "PASS"
+  }
+}

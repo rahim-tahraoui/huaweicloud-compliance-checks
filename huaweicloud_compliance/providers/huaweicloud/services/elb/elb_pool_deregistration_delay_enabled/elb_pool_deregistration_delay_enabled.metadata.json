@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_pool_deregistration_delay_enabled",
+  "CheckTitle": "ELB backend pools should have deregistration delay enabled",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **ELB backend pools** that use **TCP, UDP or QUIC** have **deregistration delay** (connection drain) enabled, so in-flight requests finish before a removed or unhealthy server stops receiving traffic.",
+  "Risk": "Without deregistration delay, requests that are still being processed are cut off when a server is removed or fails its health check, which causes errors and possible data loss.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_1021.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance > Backend Server Groups** and open the group.\n3. Edit the group and enable **Deregistration Delay** with a timeout.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable deregistration delay on backend pools and choose a timeout that fits the longest normal request.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.013. Only TCP, UDP and QUIC pools are evaluated, because the setting does not exist for other backend protocols. It is on by default for them, so a pool passes when the API does not return the setting."
+}

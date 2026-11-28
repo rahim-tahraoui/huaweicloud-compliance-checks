@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_acl_policy_configured",
+  "CheckTitle": "A network ACL policy is configured for IAM users",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "The IAM **access control policy** should limit the addresses from which IAM users can reach the **console** and the **API** (IP address ranges, CIDR blocks or VPC endpoints). The default allows every address. The policies to evaluate are set with `iam_acl_types`.",
+  "Risk": "With no address restriction, stolen credentials or access keys can be used from anywhere on the internet.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateDomainConsoleAclPolicy --domain_id=<domain_id> --console_acl_policy.allow_address_netmasks.0.address_netmask=<cidr>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account administrator.\\n2. Open **IAM > Security Settings > ACL**.\\n3. In **Console Access** and **API Access** set **Allowed IP Address Ranges** (or VPC endpoints) to your trusted networks.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Restrict console and API access to trusted address ranges.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.016. A policy with no entries or with 0.0.0.0/0 (any address range covering everything) is reported as FAIL. Select console and/or api with iam_acl_types."
+}

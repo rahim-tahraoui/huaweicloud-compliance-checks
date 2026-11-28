@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_lts_logging_enabled",
+  "CheckTitle": "WAF full logging to LTS is enabled",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "WAF should write its **access** and **attack** logs to **Log Tank Service (LTS)**. For every enterprise project that has protected domains, full logging must be switched on, with an LTS log group and the required log streams (`waf_lts_required_streams`, default access and attack).",
+  "Risk": "Without **LTS logging** there is no durable record of attacks and requests that WAF saw, so incidents cannot be investigated, alerted on or used as audit evidence after the short WAF retention ends.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdateLtsInfoConfig --id=<lts_config_id> --enabled=true --lts_id_info.lts_group_id=<group_id> --lts_id_info.lts_access_stream_id=<access_stream_id> --lts_id_info.lts_attack_stream_id=<attack_stream_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Events > Log Settings** (or **Settings > Log Settings**).\\n4. Enable **Full Log** and select an LTS **log group** with the **access** and **attack** log streams.\\n5. Click **OK**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable full logging to LTS with an access and an attack log stream.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.001. Evaluated per region and enterprise project, only where domains are protected. The streams that must exist are set with waf_lts_required_streams. Reports MANUAL when the logging configuration cannot be read."
+}

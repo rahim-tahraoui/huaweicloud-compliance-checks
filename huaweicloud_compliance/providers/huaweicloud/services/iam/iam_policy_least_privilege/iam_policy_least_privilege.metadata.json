@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_policy_least_privilege",
+  "CheckTitle": "Custom policies follow least privilege",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "**Custom policies** should list specific actions. A statement that allows **every action of a service** (`ecs:*:*`) or of all services on **all resources** violates **least privilege**. Services for which this is accepted can be listed in `iam_least_privilege_allowed_wildcard_services`.",
+  "Risk": "Broad permissions let a compromised identity do far more than its job requires, increasing the impact of any compromise.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateCloudServiceCustomPolicy --role_id=<policy_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Permissions > Policies/Roles** and edit the custom policy.\\n3. Replace wildcard actions with the specific actions that are needed and restrict the resources.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Grant only the specific actions and resources that each identity needs.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.017. Judged on custom policies (Allow statements with unrestricted resources; a statement without a Resource counts as all resources). Full *:* policies are also reported by iam_policy_no_full_wildcard. Group-level and user-level review of attached permissions remains a manual task."
+}

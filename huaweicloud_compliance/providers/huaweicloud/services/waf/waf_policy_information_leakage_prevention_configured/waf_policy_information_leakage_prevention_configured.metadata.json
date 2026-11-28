@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_policy_information_leakage_prevention_configured",
+  "CheckTitle": "An information leakage prevention rule is configured in WAF policies",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "In every **protection policy**, **information leakage prevention** must be on and have at least one enabled rule that hides **sensitive information** (such as ID or card numbers) or **error response codes** in the pages the origin returns.",
+  "Risk": "Application errors and responses can reveal sensitive data and internal details (stack traces, server versions, personal data) that attackers use to plan further attacks.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF CreateAntileakageRule --policy_id=<policy_id> --url=/ --category=sensitive --contents=<id_card> --action.category=block",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Policies**, select the policy and choose **Information Leakage Prevention**.\\n4. Switch the protection **on** and **Add Rule** for sensitive information or response codes.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable information leakage prevention with at least one rule in every policy in use.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.015. Only policies bound to a domain are evaluated unless waf_evaluate_unbound_policies is true. Reports MANUAL when policies or rules cannot be read."
+}

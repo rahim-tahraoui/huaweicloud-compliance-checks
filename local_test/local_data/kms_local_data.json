@@ -1,0 +1,301 @@
+{
+  "_readme": "Local KMS data for local tests. Sections under 'regions' have the shape of the matching Huawei Cloud KMS API response (field names follow huaweicloudsdkkms.v2.model). 'rotation' holds ShowKeyRotationStatus answers and 'grants' the ListGrants answers per key id; 'rotation_errors' and 'grant_errors' list keys whose call fails. The local API answers like the real one: ListKeys returns only AES_256 keys unless key_spec is ALL, and the rotation and grant calls fail for keys that do not support them. Nothing here is real.",
+  "identity": {
+    "account_id": "123456789012"
+  },
+  "regions": {
+    "ap-southeast-1": {
+      "keys": [
+        {
+          "key_id": "k-sym-rot",
+          "domain_id": "domain-1",
+          "key_alias": "rotated-key",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "true",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-sym-norot",
+          "domain_id": "domain-1",
+          "key_alias": "plain-key",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-sm4",
+          "domain_id": "domain-1",
+          "key_alias": "sm4-key",
+          "key_spec": "SM4",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-rsa2048",
+          "domain_id": "domain-1",
+          "key_alias": "rsa2048-key",
+          "key_spec": "RSA_2048",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-rsa4096",
+          "domain_id": "domain-1",
+          "key_alias": "rsa4096-signing",
+          "key_spec": "RSA_4096",
+          "key_usage": "SIGN_VERIFY",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-ec256",
+          "domain_id": "domain-1",
+          "key_alias": "ec256-signing",
+          "key_spec": "EC_P256",
+          "key_usage": "SIGN_VERIFY",
+          "key_state": "3",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-ext",
+          "domain_id": "domain-1",
+          "key_alias": "imported-key",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "external",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-default",
+          "domain_id": "domain-1",
+          "key_alias": "ebs/default",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "1",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-pending",
+          "domain_id": "domain-1",
+          "key_alias": "old-key",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "4",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0",
+          "scheduled_deletion_date": "1795000000"
+        },
+        {
+          "key_id": "k-grants-err",
+          "domain_id": "domain-1",
+          "key_alias": "grants-unreadable",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "true",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-rot-err",
+          "domain_id": "domain-1",
+          "key_alias": "rotation-unreadable",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        }
+      ],
+      "rotation": {
+        "k-sym-rot": {
+          "key_rotation_enabled": true,
+          "rotation_interval": 90,
+          "number_of_rotations": 2,
+          "last_rotation_time": "1790000000"
+        },
+        "k-sym-norot": {
+          "key_rotation_enabled": false
+        },
+        "k-sm4": {
+          "key_rotation_enabled": false
+        },
+        "k-grants-err": {
+          "key_rotation_enabled": true,
+          "rotation_interval": 365
+        }
+      },
+      "rotation_errors": [
+        "k-rot-err"
+      ],
+      "grants": {
+        "k-sym-norot": [
+          {
+            "key_id": "k-sym-norot",
+            "grant_id": "g1",
+            "grantee_principal": "user-1",
+            "grantee_principal_type": "user",
+            "operations": [
+              "describe-key",
+              "decrypt-data"
+            ],
+            "issuing_principal": "user-admin",
+            "name": "g1"
+          },
+          {
+            "key_id": "k-sym-norot",
+            "grant_id": "g2",
+            "grantee_principal": "domain-1",
+            "grantee_principal_type": "domain",
+            "operations": [
+              "describe-key",
+              "decrypt-data"
+            ],
+            "issuing_principal": "user-admin",
+            "name": "g2"
+          }
+        ],
+        "k-rsa2048": [
+          {
+            "key_id": "k-rsa2048",
+            "grant_id": "g3",
+            "grantee_principal": "domain-ext",
+            "grantee_principal_type": "domain",
+            "operations": [
+              "describe-key",
+              "decrypt-data"
+            ],
+            "issuing_principal": "user-admin",
+            "name": "g3"
+          }
+        ],
+        "k-rsa4096": [
+          {
+            "key_id": "k-rsa4096",
+            "grant_id": "g4",
+            "grantee_principal": "domain-partner",
+            "grantee_principal_type": "domain",
+            "operations": [
+              "describe-key",
+              "decrypt-data"
+            ],
+            "issuing_principal": "user-admin",
+            "name": "g4"
+          }
+        ]
+      },
+      "grant_errors": [
+        "k-grants-err"
+      ]
+    },
+    "la-south-2": {
+      "keys": [
+        {
+          "key_id": "k-b-aes",
+          "domain_id": "domain-1",
+          "key_alias": "b-aes-key",
+          "key_spec": "AES_256",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "true",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        },
+        {
+          "key_id": "k-b-sm2",
+          "domain_id": "domain-1",
+          "key_alias": "b-sm2-signing",
+          "key_spec": "SM2",
+          "key_usage": "SIGN_VERIFY",
+          "key_state": "2",
+          "origin": "kms",
+          "default_key_flag": "0",
+          "key_rotation_enabled": "false",
+          "realm": "r",
+          "key_type": "1",
+          "creation_date": "1700000000",
+          "sys_enterprise_project_id": "0"
+        }
+      ],
+      "rotation": {
+        "k-b-aes": {
+          "key_rotation_enabled": true,
+          "rotation_interval": 180
+        }
+      },
+      "rotation_errors": [],
+      "grants": {},
+      "grant_errors": []
+    }
+  }
+}

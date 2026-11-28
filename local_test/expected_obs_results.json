@@ -1,0 +1,84 @@
+{
+  "_readme": "Expected status per check and bucket for the base scenario in local_data/obs_local_data.json, worked out by hand. Statuses that need a different scenario are covered by VARIANTS in test_obs_checks_local_data.py.",
+  "obs_bucket_public_access": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "PASS",
+    "obs-logs": "PASS",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "PASS",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_logging_enabled": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "FAIL",
+    "obs-public-write": "PASS",
+    "obs-ip-restricted": "FAIL",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_server_side_encryption_enabled": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "PASS",
+    "obs-ip-restricted": "FAIL",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_public_access_block_enabled": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "FAIL",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_public_objects_blocked": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "FAIL",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_url_validation_enabled": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "FAIL",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "FAIL",
+    "obs-other-grant": "FAIL"
+  },
+  "obs_bucket_public_read_blocked": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "PASS",
+    "obs-ip-restricted": "PASS",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_public_write_blocked": {
+    "obs-good": "PASS",
+    "obs-weak": "PASS",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "PASS",
+    "obs-other-grant": "PASS"
+  },
+  "obs_bucket_acl_disabled": {
+    "obs-good": "PASS",
+    "obs-weak": "FAIL",
+    "obs-unreadable": "MANUAL",
+    "obs-logs": "PASS",
+    "obs-public-write": "FAIL",
+    "obs-ip-restricted": "PASS",
+    "obs-other-grant": "FAIL"
+  }
+}

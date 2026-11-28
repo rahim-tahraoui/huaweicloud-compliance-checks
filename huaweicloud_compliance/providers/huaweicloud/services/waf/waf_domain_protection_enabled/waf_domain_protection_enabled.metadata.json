@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_domain_protection_enabled",
+  "CheckTitle": "WAF protection is enabled for every protected domain",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Every **domain** added to WAF (cloud mode and dedicated mode) must have **protection switched on**. A domain in `bypass` sends requests straight to the origin, and a domain with protection `paused` is only forwarded without attack detection. With `waf_require_domain_access` (default true) the domain must also be connected to WAF.",
+  "Risk": "A domain whose protection is **paused** or in **bypass** has a WAF entry that gives a false sense of safety while attacks such as SQL injection and cross-site scripting reach the application unchecked.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdateHostProtectStatus --instance_id=<host_id> --protect_status=1",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Website Settings**.\\n4. In the **Protection Status** column of the domain, switch **Enabled**.\\n5. If **Access Status** is *Inaccessible*, finish the access (DNS to the WAF CNAME).",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Switch protection on for every domain and make sure it is connected to WAF.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.002. The existing waf_enabled check covers dedicated WAF instances; this one covers each domain. Reports MANUAL when the domain list cannot be read."
+}

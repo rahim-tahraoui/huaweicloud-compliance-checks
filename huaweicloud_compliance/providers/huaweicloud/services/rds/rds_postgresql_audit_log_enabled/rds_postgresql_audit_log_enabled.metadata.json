@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "rds_postgresql_audit_log_enabled",
+  "CheckTitle": "RDS for PostgreSQL audit logging is enabled",
+  "CheckType": [],
+  "ServiceName": "rds",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "database",
+  "Description": "**RDS for PostgreSQL** instances should have **audit logging** enabled: the parameter **pgaudit.log** must list at least one statement class (not `none`).",
+  "Risk": "Without audit logs, SQL activity on the instance cannot be reviewed after an incident.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Relational Database Service** and select the instance.\n3. Open **Parameters**, set **pgaudit.log** to the classes to audit (for example `ddl,write`) and save.\n4. Restart the instance if the console says it is needed.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Set pgaudit.log on every RDS for PostgreSQL instance.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.RDSforPostgreSQL.003. Only the parameter pgaudit.log is evaluated. An instance whose parameters cannot be read, or that does not return pgaudit.log, reports MANUAL."
+}

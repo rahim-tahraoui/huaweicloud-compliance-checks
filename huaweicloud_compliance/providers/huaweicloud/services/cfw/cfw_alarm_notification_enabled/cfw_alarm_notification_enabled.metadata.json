@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cfw_alarm_notification_enabled",
+  "CheckTitle": "Alarm notification is enabled for CFW",
+  "CheckType": [],
+  "ServiceName": "cfw",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "monitoring",
+  "Description": "**Cloud Firewall (CFW)** should have **alarm notification** enabled: at least one alarm setting must be on and must send to a **notification topic** (SMN).",
+  "Risk": "Without notifications, attacks and abnormal traffic are noticed late or not at all.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Firewall**.\n2. Open **Settings** > **Alarm Notification**.\n3. Enable the alarm types and select a notification topic.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable alarm notification with a notification topic for every firewall.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CFW.003. A firewall whose alarm configuration could not be read reports MANUAL."
+}

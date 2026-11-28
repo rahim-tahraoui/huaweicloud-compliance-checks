@@ -1,0 +1,7 @@
+# Audit config used by the local VPC tests, like the file you would pass with --config-file.
+# The rules below belong to the security groups in vpc_local_data.json.
+huaweicloud:
+  vpc_required_security_group_tags:
+    - key: environment
+      values: ["prod", "test", "dev"]
+    - key: owner

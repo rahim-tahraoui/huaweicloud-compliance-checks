@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_domain_tls_version_secure",
+  "CheckTitle": "WAF domains offer HTTPS and avoid TLS versions earlier than 1.2",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Every **WAF domain** must offer **HTTPS** and set the **minimum TLS version** to at least **TLS 1.2** (`waf_min_tls_version`). TLS 1.0 and 1.1 have known weaknesses. A domain that serves only HTTP gives clients no encrypted option.",
+  "Risk": "Old TLS versions allow downgrade and decryption attacks (for example POODLE and BEAST), and plain HTTP exposes passwords and session cookies to anyone on the network path.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdateHost --instance_id=<host_id> --tls='TLS v1.2' --cipher=cipher_2",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Website Settings** and **Edit** the domain.\\n4. Set **Client Protocol** to include **HTTPS** and **Minimum TLS Version** to **TLS v1.2** or higher.\\n5. Turn on the HTTP to HTTPS redirect for plain HTTP clients.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Serve HTTPS and set the minimum TLS version to 1.2 or higher.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.013. Checks HTTPS availability and the minimum TLS version. The HTTP to HTTPS redirect setting is not returned by the API, so it is not verified; the message says so for domains that also serve HTTP. Set the lowest accepted version with waf_min_tls_version. Reports MANUAL when the TLS setting is not returned."
+}

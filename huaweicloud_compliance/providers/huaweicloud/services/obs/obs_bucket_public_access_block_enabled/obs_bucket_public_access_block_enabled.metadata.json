@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_public_access_block_enabled",
+  "CheckTitle": "OBS bucket Block Public Access is fully configured",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should have all four **Block Public Access** settings turned on: block public ACLs, ignore public ACLs, block public policies and restrict public buckets.",
+  "Risk": "Without Block Public Access, one wrong ACL or policy can expose the whole bucket to the internet.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Block Public Access** and turn on all four settings.\n4. Save the change.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Turn on every Block Public Access setting on every OBS bucket.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.003. A bucket with no Block Public Access configuration fails. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

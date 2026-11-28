@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cfw_log_management_enabled",
+  "CheckTitle": "Log management is enabled for CFW",
+  "CheckType": [],
+  "ServiceName": "cfw",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "monitoring",
+  "Description": "**Cloud Firewall (CFW)** should send its **attack, access control and traffic logs** to **LTS**. Log management must be switched on and at least one log type enabled.",
+  "Risk": "Without logs, attacks and policy decisions cannot be investigated or audited after an incident.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Firewall**.\n2. Open **Log Audit** > **Log Management**.\n3. Enable **LTS** and the log types you need.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable log management for every firewall.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CFW.001. A firewall whose log configuration could not be read reports MANUAL."
+}

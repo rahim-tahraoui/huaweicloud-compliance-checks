@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_without_vpc",
+  "CheckTitle": "ELB load balancers should be associated with a VPC",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **Elastic Load Balancer** is associated with a **VPC** (`vpc_id` is set) so that its traffic stays inside a controlled network boundary.",
+  "Risk": "A load balancer without a **VPC** association is outside the network segmentation and security controls (security groups, network ACLs, routing) applied to the rest of the workload.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_lb_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance**.\n3. Review load balancers without a VPC.\n4. Recreate them in the intended **VPC** and subnet.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Create load balancers inside a VPC and subnet that are governed by your network security controls.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "trust-boundaries"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

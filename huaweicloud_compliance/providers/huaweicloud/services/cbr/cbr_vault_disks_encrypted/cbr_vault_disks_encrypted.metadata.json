@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_vault_disks_encrypted",
+  "CheckTitle": "EVS disks protected by CBR vaults are encrypted",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "The **EVS disks** that a **CBR vault** protects should be **encrypted**. The backups of an encrypted disk are encrypted as well and this attribute cannot be changed afterwards.",
+  "Risk": "Backups of unencrypted disks hold their data in clear text, so anyone who gets access to the backups can read it.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Elastic Volume Service**.\n2. Create an encrypted copy of each unencrypted disk (back it up, then create an encrypted disk from the backup).\n3. Bind the encrypted disks to the vault and remove the unencrypted ones.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Protect only encrypted EVS disks with CBR vaults.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.001. Only vaults that protect EVS disks are evaluated. A disk whose encryption could not be read makes the vault report MANUAL unless another disk is proven unencrypted."
+}

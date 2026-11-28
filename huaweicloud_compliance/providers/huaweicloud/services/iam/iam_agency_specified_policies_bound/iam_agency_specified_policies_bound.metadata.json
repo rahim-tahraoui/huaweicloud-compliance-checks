@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_agency_specified_policies_bound",
+  "CheckTitle": "Specified permissions are bound to the appropriate agencies",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "Agencies (delegations) should have the **permissions you specify** and be reviewed against them. Rules in `iam_agency_required_permissions` name an agency (or glob) and the permissions it must have. Without rules the check reports MANUAL.",
+  "Risk": "An agency without its required permissions cannot do its job, and teams tend to fix it by granting something broader. Unreviewed agency permissions drift from the intended design.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM AssociateAgencyWithAllProjectsPermission --agency_id=<agency_id> --role_id=<role_id> --domain_id=<domain_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Agencies** and select the agency.\\n3. Under **Authorize**, add the missing permissions.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Bind the specified permissions to each agency and review agency permissions regularly.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.019. Input: iam_agency_required_permissions (list of {agency, permissions}). A rule that names an agency that does not exist is reported as FAIL; a pattern with wildcards that matches nothing is ignored."
+}

@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_logging_enabled",
+  "CheckTitle": "OBS bucket access logging is enabled",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should have **logging** enabled, so that requests to the bucket are recorded in a log bucket.",
+  "Risk": "Without access logs, reads, writes and deletes of objects cannot be investigated after an incident.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Logging** and enable it.\n4. Select a target bucket and a log prefix.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable logging on every OBS bucket and send the logs to a dedicated, private bucket.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.001. Reads the bucket logging configuration (target bucket). A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

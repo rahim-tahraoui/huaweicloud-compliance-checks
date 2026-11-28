@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_origin_ecs_allows_only_waf_ips",
+  "CheckTitle": "Origin ECS servers accept web traffic only from WAF back-to-origin IP addresses",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "When the **origin server of a WAF domain is an ECS** (matched by its public IP), its **security group** must not allow the origin port from every address, and it must allow every **WAF back-to-origin IP address** so that WAF can reach it (`waf_origin_require_waf_ips_allowed`). Otherwise attackers can reach the origin directly and bypass WAF.",
+  "Risk": "An origin that is open to the internet can be attacked directly with its IP address, which **bypasses every WAF rule**. An origin that does not allow the WAF IP addresses makes the protected website unavailable.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud VPC CreateSecurityGroupRule --security_group_rule.security_group_id=<sg_id> --security_group_rule.direction=ingress --security_group_rule.protocol=tcp --security_group_rule.port_range_min=<port> --security_group_rule.port_range_max=<port> --security_group_rule.remote_ip_prefix=<waf_ip>/32",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open the security group of the origin ECS (**Virtual Private Cloud > Access Control > Security Groups**).\\n3. In **Inbound Rules**, delete the rule that allows the origin port from `0.0.0.0/0`.\\n4. **Add Rule** for each WAF back-to-origin IP (see **WAF > Website Settings > back-to-origin IP**) on the origin port.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Allow only the WAF back-to-origin IP addresses on the origin port of the ECS.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.004. Cloud mode domains only; an origin counts as an ECS when its address equals the public IP of an ECS in the account. Origins that are not matched (other servers, private addresses, domain names, ELB) are skipped. Reports MANUAL when the WAF IP list or the security group cannot be read. Needs the ECS and VPC services."
+}

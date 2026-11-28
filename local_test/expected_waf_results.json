@@ -1,0 +1,78 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/waf_local_data.json (with local_data/waf_local_audit_config.yaml as the user config), worked out by hand from the scenarios. A resource that is missing here is expected to be SKIPPED by that check (for example policies that no domain uses, domains that only serve HTTP for the certificate check, and origins that are not ECS servers). Statuses that need a different scenario are covered by VARIANTS in test_waf_checks_local_data.py.",
+  "waf_lts_logging_enabled": {
+    "ap-southeast-1-0-lts": "PASS",
+    "ap-southeast-1-ep-2-lts": "FAIL",
+    "la-south-2-0-lts": "FAIL"
+  },
+  "waf_domain_protection_enabled": {
+    "h-api": "FAIL",
+    "h-blog": "FAIL",
+    "h-legacy": "PASS",
+    "h-old": "FAIL",
+    "p-portal": "PASS",
+    "h-shop": "PASS",
+    "h-sa": "PASS"
+  },
+  "waf_geolocation_policy_configured": {
+    "pol-basic": "FAIL",
+    "pol-strict": "PASS",
+    "pol-sa": "PASS"
+  },
+  "waf_origin_ecs_allows_only_waf_ips": {
+    "h-api:203.0.113.30:443": "FAIL",
+    "h-blog:203.0.113.20:80": "FAIL",
+    "h-shop:203.0.113.10:443": "PASS",
+    "h-sa:203.0.113.60:443": "PASS"
+  },
+  "waf_policy_block_mode_enabled": {
+    "pol-basic": "FAIL",
+    "pol-strict": "PASS",
+    "pol-sa": "PASS"
+  },
+  "waf_event_alarm_notification_enabled": {
+    "ap-southeast-1-alarm-notification": "PASS",
+    "la-south-2-alarm-notification": "FAIL"
+  },
+  "waf_domain_has_protection_policy": {
+    "h-api": "PASS",
+    "h-blog": "PASS",
+    "h-legacy": "FAIL",
+    "h-old": "FAIL",
+    "p-portal": "PASS",
+    "h-shop": "PASS",
+    "h-sa": "PASS"
+  },
+  "waf_policy_protection_rules_configured": {
+    "pol-basic": "FAIL",
+    "pol-strict": "PASS",
+    "pol-sa": "PASS"
+  },
+  "waf_certificate_managed_in_ccm": {
+    "h-api": "FAIL",
+    "h-legacy": "PASS",
+    "h-old": "MANUAL",
+    "p-portal": "PASS",
+    "h-shop": "PASS",
+    "h-sa": "PASS"
+  },
+  "waf_domain_tls_version_secure": {
+    "h-api": "PASS",
+    "h-blog": "FAIL",
+    "h-legacy": "PASS",
+    "h-old": "FAIL",
+    "p-portal": "FAIL",
+    "h-shop": "PASS",
+    "h-sa": "PASS"
+  },
+  "waf_policy_cc_protection_enabled": {
+    "pol-basic": "FAIL",
+    "pol-strict": "PASS",
+    "pol-sa": "PASS"
+  },
+  "waf_policy_information_leakage_prevention_configured": {
+    "pol-basic": "FAIL",
+    "pol-strict": "PASS",
+    "pol-sa": "PASS"
+  }
+}

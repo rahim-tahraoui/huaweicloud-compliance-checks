@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_weak_tls_policy",
+  "CheckTitle": "ELB HTTPS listeners should not allow weak TLS versions",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **HTTPS/TLS** listeners use a TLS cipher policy (`tls_ciphers_policy`) or custom security policy that does not allow **TLS 1.0** or **TLS 1.1**.",
+  "Risk": "Legacy **TLS 1.0/1.1** protocols have known weaknesses and allow downgrade and decryption attacks against client sessions.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0023.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the listener.\n3. Edit the listener and set the **TLS security policy** to `tls-1-2` or stricter.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use `tls-1-2` or `tls-1-2-strict` (or a custom security policy limited to TLS 1.2+) on all HTTPS listeners.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

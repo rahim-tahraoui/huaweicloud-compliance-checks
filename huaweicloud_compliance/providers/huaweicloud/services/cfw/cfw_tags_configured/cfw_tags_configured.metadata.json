@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cfw_tags_configured",
+  "CheckTitle": "Tags are added to CFW",
+  "CheckType": [],
+  "ServiceName": "cfw",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "governance",
+  "Description": "**Cloud Firewall (CFW)** firewalls should have **tags**, so that ownership, cost and environment are known. With `cfw_required_tag_keys` set, every listed key must be present; otherwise one tag is enough.",
+  "Risk": "Untagged firewalls are hard to attribute to an owner, which slows down incident response and clean-up.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Firewall**.\n2. Open the firewall **Tags**.\n3. Add the tags your organization requires.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Tag every CFW firewall.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CFW.005. A firewall whose tags could not be read reports MANUAL."
+}

@@ -1,0 +1,37 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_loadbalancer_waf_protected",
+  "CheckTitle": "ELB load balancers serving web traffic should have WAF protection",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **ELB load balancers** with **HTTP/HTTPS listeners** are connected to **Web Application Firewall (WAF)**. A connected load balancer returns a `waf_failure_action`.",
+  "Risk": "Without WAF, web applications behind the load balancer are exposed to SQL injection, cross-site scripting, request forgery and application-layer DDoS attacks.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_lb_2001.html",
+    "https://support.huaweicloud.com/intl/en-us/elb_faq/elb_faq_210314.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Connect it to a **WAF** instance and set the **failure action**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Connect the load balancer to a WAF instance (cloud mode) and choose how traffic is handled if WAF fails.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.010. Detection relies on the waf_failure_action field returned by ListLoadBalancers; confirm on a load balancer that is connected to WAF that the field is filled in."
+}

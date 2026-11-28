@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_acl_disabled",
+  "CheckTitle": "OBS bucket does not rely on ACLs",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should not rely on **ACLs**: the bucket ACL gives access to the owner only, and fine-grained access is controlled with **bucket policies**.",
+  "Risk": "ACLs are coarse and hard to audit, and are a common source of accidental exposure.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Permissions** and remove every ACL grant except the owner.\n4. Grant access with bucket policies instead.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Control access with bucket policies and keep the bucket ACL to the owner.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.018. Interpretation: ACLs count as disabled when the bucket ACL grants nothing to anyone but the owner. The bucket ownership setting is not read. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

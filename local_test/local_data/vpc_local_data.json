@@ -1,0 +1,669 @@
+{
+  "_readme": "Local VPC data for local tests. Every section has the shape of the matching Huawei Cloud VPC v2 API response (field names follow huaweicloudsdkvpc.v2.model). One entry in 'regions' per region; every resource belongs to the region it is listed under. 'route_tables' hold what the real show_route_table call returns (the list call does not return routes). Nothing here is real.",
+  "identity": {
+    "account_id": "123456789012"
+  },
+  "regions": {
+    "ap-southeast-1": {
+      "vpcs": [
+        {
+          "id": "vpc-prod",
+          "name": "prod-vpc",
+          "cidr": "10.0.0.0/16",
+          "status": "OK",
+          "tenant_id": "t-own",
+          "description": ""
+        },
+        {
+          "id": "vpc-dev",
+          "name": "dev-vpc",
+          "cidr": "10.1.0.0/16",
+          "status": "OK",
+          "tenant_id": "t-own",
+          "description": ""
+        },
+        {
+          "id": "vpc-legacy",
+          "name": "legacy-vpc",
+          "cidr": "10.2.0.0/16",
+          "status": "OK",
+          "tenant_id": "t-own",
+          "description": ""
+        }
+      ],
+      "subnets": [
+        {
+          "id": "subnet-prod-a",
+          "name": "prod-a",
+          "vpc_id": "vpc-prod",
+          "cidr": "10.0.1.0/24",
+          "gateway_ip": "10.0.1.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-prod-a",
+          "neutron_subnet_id": "ns-subnet-prod-a"
+        },
+        {
+          "id": "subnet-prod-b",
+          "name": "prod-b",
+          "vpc_id": "vpc-prod",
+          "cidr": "10.0.2.0/24",
+          "gateway_ip": "10.0.2.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-prod-b",
+          "neutron_subnet_id": "ns-subnet-prod-b"
+        },
+        {
+          "id": "subnet-dev-a",
+          "name": "dev-a",
+          "vpc_id": "vpc-dev",
+          "cidr": "10.1.1.0/24",
+          "gateway_ip": "10.1.1.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-dev-a",
+          "neutron_subnet_id": "ns-subnet-dev-a"
+        },
+        {
+          "id": "subnet-dev-b",
+          "name": "dev-b",
+          "vpc_id": "vpc-dev",
+          "cidr": "10.1.2.0/24",
+          "gateway_ip": "10.1.2.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-dev-b",
+          "neutron_subnet_id": "ns-subnet-dev-b"
+        },
+        {
+          "id": "subnet-legacy-a",
+          "name": "legacy-a",
+          "vpc_id": "vpc-legacy",
+          "cidr": "10.2.1.0/24",
+          "gateway_ip": "10.2.1.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-legacy-a",
+          "neutron_subnet_id": "ns-subnet-legacy-a"
+        }
+      ],
+      "flow_logs": [
+        {
+          "id": "fl-prod",
+          "name": "fl-prod",
+          "resource_type": "vpc",
+          "resource_id": "vpc-prod",
+          "traffic_type": "all",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        },
+        {
+          "id": "fl-dev-a",
+          "name": "fl-dev-a",
+          "resource_type": "network",
+          "resource_id": "net-dev-a",
+          "traffic_type": "all",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        },
+        {
+          "id": "fl-legacy",
+          "name": "fl-legacy",
+          "resource_type": "vpc",
+          "resource_id": "vpc-legacy",
+          "traffic_type": "all",
+          "admin_state": false,
+          "status": "DOWN",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        },
+        {
+          "id": "fl-port",
+          "name": "fl-port",
+          "resource_type": "port",
+          "resource_id": "port-of-some-ecs",
+          "traffic_type": "all",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        }
+      ],
+      "firewall_groups": [
+        {
+          "id": "acl-web",
+          "name": "web-acl",
+          "admin_state_up": true,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "pol-web",
+          "egress_firewall_policy_id": "pol-out",
+          "ports": [
+            "port-1"
+          ]
+        },
+        {
+          "id": "acl-db",
+          "name": "db-acl",
+          "admin_state_up": true,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "pol-db",
+          "ports": [
+            "port-2"
+          ]
+        },
+        {
+          "id": "acl-shadow",
+          "name": "shadowed-acl",
+          "admin_state_up": true,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "pol-shadow",
+          "ports": [
+            "port-3"
+          ]
+        },
+        {
+          "id": "acl-noingress",
+          "name": "no-inbound-rules-acl",
+          "admin_state_up": true,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "",
+          "ports": [
+            "port-4"
+          ]
+        },
+        {
+          "id": "acl-unbound",
+          "name": "unbound-acl",
+          "admin_state_up": true,
+          "status": "INACTIVE",
+          "ingress_firewall_policy_id": "pol-web",
+          "ports": []
+        },
+        {
+          "id": "acl-off",
+          "name": "switched-off-acl",
+          "admin_state_up": false,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "pol-web",
+          "ports": [
+            "port-5"
+          ]
+        }
+      ],
+      "firewall_policies": [
+        {
+          "id": "pol-web",
+          "name": "web-inbound",
+          "firewall_rules": [
+            "r-https",
+            "r-ssh-any",
+            "r-rdp-range"
+          ]
+        },
+        {
+          "id": "pol-db",
+          "name": "db-inbound",
+          "firewall_rules": [
+            "r-mysql-office",
+            "r-udp-22",
+            "r-ssh-disabled"
+          ]
+        },
+        {
+          "id": "pol-shadow",
+          "name": "shadow-inbound",
+          "firewall_rules": [
+            "r-deny-mgmt",
+            "r-allow-all-tcp"
+          ]
+        },
+        {
+          "id": "pol-out",
+          "name": "outbound",
+          "firewall_rules": []
+        }
+      ],
+      "firewall_rules": [
+        {
+          "id": "r-https",
+          "name": "r-https",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "443"
+        },
+        {
+          "id": "r-ssh-any",
+          "name": "r-ssh-any",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "22",
+          "source_ip_address": "0.0.0.0/0"
+        },
+        {
+          "id": "r-rdp-range",
+          "name": "r-rdp-range",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "3380-3400",
+          "source_ip_address": "0.0.0.0/0"
+        },
+        {
+          "id": "r-mysql-office",
+          "name": "r-mysql-office",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "3306",
+          "source_ip_address": "192.168.0.0/16"
+        },
+        {
+          "id": "r-udp-22",
+          "name": "r-udp-22",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "udp",
+          "destination_port": "22",
+          "source_ip_address": "0.0.0.0/0"
+        },
+        {
+          "id": "r-ssh-disabled",
+          "name": "r-ssh-disabled",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": false,
+          "protocol": "tcp",
+          "destination_port": "22",
+          "source_ip_address": "0.0.0.0/0"
+        },
+        {
+          "id": "r-deny-mgmt",
+          "name": "r-deny-mgmt",
+          "action": "deny",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "20-25",
+          "source_ip_address": "0.0.0.0/0"
+        },
+        {
+          "id": "r-allow-all-tcp",
+          "name": "r-allow-all-tcp",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "source_ip_address": "0.0.0.0/0"
+        }
+      ],
+      "peerings": [
+        {
+          "id": "pc-prod-dev",
+          "name": "prod-dev",
+          "status": "ACTIVE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-prod",
+            "tenant_id": "t-own"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-dev",
+            "tenant_id": "t-own"
+          }
+        },
+        {
+          "id": "pc-prod-partner",
+          "name": "prod-partner",
+          "status": "ACTIVE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-prod",
+            "tenant_id": "t-own"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-partner",
+            "tenant_id": "t-partner"
+          }
+        },
+        {
+          "id": "pc-dev-legacy",
+          "name": "dev-legacy",
+          "status": "ACTIVE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-dev",
+            "tenant_id": "t-own"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-legacy",
+            "tenant_id": "t-own"
+          }
+        },
+        {
+          "id": "pc-quiet",
+          "name": "legacy-trusted",
+          "status": "ACTIVE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-legacy",
+            "tenant_id": "t-own"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-trusted",
+            "tenant_id": "t-trusted"
+          }
+        },
+        {
+          "id": "pc-pending",
+          "name": "waiting",
+          "status": "PENDING_ACCEPTANCE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-prod",
+            "tenant_id": "t-own"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-x",
+            "tenant_id": "t-x"
+          }
+        }
+      ],
+      "route_tables": [
+        {
+          "id": "rt-prod",
+          "name": "prod-default",
+          "default": true,
+          "vpc_id": "vpc-prod",
+          "routes": [
+            {
+              "type": "local",
+              "destination": "10.0.0.0/16",
+              "nexthop": "local"
+            },
+            {
+              "type": "peering",
+              "destination": "10.1.1.0/24",
+              "nexthop": "pc-prod-dev"
+            },
+            {
+              "type": "peering",
+              "destination": "10.0.0.0/8",
+              "nexthop": "pc-prod-partner"
+            }
+          ]
+        },
+        {
+          "id": "rt-dev",
+          "name": "dev-default",
+          "default": true,
+          "vpc_id": "vpc-dev",
+          "routes": [
+            {
+              "type": "peering",
+              "destination": "10.0.1.0/24",
+              "nexthop": "pc-prod-dev"
+            }
+          ]
+        }
+      ],
+      "vpc_routes": [
+        {
+          "id": "vr-1",
+          "type": "peering",
+          "vpc_id": "vpc-dev",
+          "destination": "0.0.0.0/0",
+          "nexthop": "pc-dev-legacy",
+          "tenant_id": "t-own"
+        }
+      ],
+      "security_groups": [
+        {
+          "id": "sg-web",
+          "name": "web-sg",
+          "description": "",
+          "vpc_id": "vpc-prod",
+          "security_group_rules": []
+        },
+        {
+          "id": "sg-db",
+          "name": "db-sg",
+          "description": "",
+          "vpc_id": "vpc-prod",
+          "security_group_rules": []
+        },
+        {
+          "id": "sg-untagged",
+          "name": "scratch-sg",
+          "description": "",
+          "vpc_id": "vpc-dev",
+          "security_group_rules": []
+        },
+        {
+          "id": "sg-default",
+          "name": "default",
+          "description": "",
+          "vpc_id": "vpc-prod",
+          "security_group_rules": []
+        }
+      ],
+      "security_group_tags": [
+        {
+          "resource_id": "sg-web",
+          "resource_name": "web-sg",
+          "tags": [
+            {
+              "key": "environment",
+              "value": "prod"
+            },
+            {
+              "key": "owner",
+              "value": "alice@example.com"
+            }
+          ]
+        },
+        {
+          "resource_id": "sg-db",
+          "resource_name": "db-sg",
+          "tags": [
+            {
+              "key": "environment",
+              "value": "staging"
+            },
+            {
+              "key": "owner",
+              "value": "bob@example.com"
+            }
+          ]
+        }
+      ]
+    },
+    "la-south-2": {
+      "vpcs": [
+        {
+          "id": "vpc-sa",
+          "name": "sa-vpc",
+          "cidr": "10.5.0.0/16",
+          "status": "OK",
+          "tenant_id": "t-own",
+          "description": ""
+        },
+        {
+          "id": "vpc-sa2",
+          "name": "sa2-vpc",
+          "cidr": "10.6.0.0/16",
+          "status": "OK",
+          "tenant_id": "t-own",
+          "description": ""
+        }
+      ],
+      "subnets": [
+        {
+          "id": "subnet-sa-a",
+          "name": "sa-a",
+          "vpc_id": "vpc-sa",
+          "cidr": "10.5.1.0/24",
+          "gateway_ip": "10.5.1.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-sa-a",
+          "neutron_subnet_id": "ns-subnet-sa-a"
+        },
+        {
+          "id": "subnet-sa-b",
+          "name": "sa-b",
+          "vpc_id": "vpc-sa",
+          "cidr": "10.5.2.0/24",
+          "gateway_ip": "10.5.2.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-sa-b",
+          "neutron_subnet_id": "ns-subnet-sa-b"
+        },
+        {
+          "id": "subnet-sa2-a",
+          "name": "sa2-a",
+          "vpc_id": "vpc-sa2",
+          "cidr": "10.6.1.0/24",
+          "gateway_ip": "10.6.1.1",
+          "status": "ACTIVE",
+          "neutron_network_id": "net-sa2-a",
+          "neutron_subnet_id": "ns-subnet-sa2-a"
+        }
+      ],
+      "flow_logs": [
+        {
+          "id": "fl-sa-a",
+          "name": "fl-sa-a",
+          "resource_type": "network",
+          "resource_id": "subnet-sa-a",
+          "traffic_type": "all",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        },
+        {
+          "id": "fl-sa-b",
+          "name": "fl-sa-b",
+          "resource_type": "network",
+          "resource_id": "net-sa-b",
+          "traffic_type": "all",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        },
+        {
+          "id": "fl-sa2",
+          "name": "fl-sa2",
+          "resource_type": "vpc",
+          "resource_id": "vpc-sa2",
+          "traffic_type": "reject",
+          "admin_state": true,
+          "status": "ACTIVE",
+          "log_group_id": "lg-1",
+          "log_topic_id": "lt-1",
+          "log_store_type": "lts"
+        }
+      ],
+      "firewall_groups": [
+        {
+          "id": "acl-sa",
+          "name": "sa-acl",
+          "admin_state_up": true,
+          "status": "ACTIVE",
+          "ingress_firewall_policy_id": "pol-sa",
+          "ports": [
+            "port-9"
+          ]
+        }
+      ],
+      "firewall_policies": [
+        {
+          "id": "pol-sa",
+          "name": "sa-inbound",
+          "firewall_rules": [
+            "r-sa-https"
+          ]
+        }
+      ],
+      "firewall_rules": [
+        {
+          "id": "r-sa-https",
+          "name": "r-sa-https",
+          "action": "allow",
+          "ip_version": 4,
+          "enabled": true,
+          "protocol": "tcp",
+          "destination_port": "443"
+        }
+      ],
+      "peerings": [
+        {
+          "id": "pc-sa",
+          "name": "sa-sa2",
+          "status": "ACTIVE",
+          "request_vpc_info": {
+            "vpc_id": "vpc-sa",
+            "tenant_id": "t-own-sa"
+          },
+          "accept_vpc_info": {
+            "vpc_id": "vpc-sa2",
+            "tenant_id": "t-own-sa"
+          }
+        }
+      ],
+      "route_tables": [
+        {
+          "id": "rt-sa",
+          "name": "sa-default",
+          "default": true,
+          "vpc_id": "vpc-sa",
+          "routes": [
+            {
+              "type": "peering",
+              "destination": "10.6.0.0/16",
+              "nexthop": "pc-sa"
+            }
+          ]
+        }
+      ],
+      "vpc_routes": [],
+      "security_groups": [
+        {
+          "id": "sg-sa",
+          "name": "sa-sg",
+          "description": "",
+          "vpc_id": "vpc-sa",
+          "security_group_rules": []
+        }
+      ],
+      "security_group_tags": [
+        {
+          "resource_id": "sg-sa",
+          "resource_name": "sa-sg",
+          "tags": [
+            {
+              "key": "environment",
+              "value": "dev"
+            },
+            {
+              "key": "owner",
+              "value": "carol@example.com"
+            },
+            {
+              "key": "team",
+              "value": "sa"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

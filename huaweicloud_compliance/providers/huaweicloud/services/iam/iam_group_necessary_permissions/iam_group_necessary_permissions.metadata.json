@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_group_necessary_permissions",
+  "CheckTitle": "Necessary permissions are assigned to IAM user groups",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "Every **user group** should have at least one **permission**; a group without permissions grants nothing and is usually a leftover. Rules in `iam_group_required_permissions` can additionally require specific permissions for groups that match a name or glob.",
+  "Risk": "Groups without permissions give a false sense of access control, and groups missing their intended permissions get fixed ad hoc with direct or broader grants.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM KeystoneAssociateGroupWithDomainPermission --domain_id=<domain_id> --group_id=<group_id> --role_id=<role_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > User Groups** and select the group.\\n3. Choose **Authorize** and add the necessary permissions, or delete the group.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Assign the necessary permissions to every user group, or remove groups that are not used.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.020. Input: iam_group_required_permissions (optional list of {group, permissions}). Reports MANUAL when authorization records cannot be read."
+}

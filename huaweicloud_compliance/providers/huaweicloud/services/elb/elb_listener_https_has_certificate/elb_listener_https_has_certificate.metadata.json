@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_listener_https_has_certificate",
+  "CheckTitle": "ELB HTTPS listeners should have a certificate configured",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **HTTPS** listeners have a server certificate configured (`default_tls_container_ref`). SNI certificates (`sni_container_refs`) are optional.",
+  "Risk": "An HTTPS listener without a default certificate cannot complete TLS handshakes correctly, causing outages or forcing clients to ignore certificate errors.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0018.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the HTTPS listener.\n3. Edit the listener and select a **server certificate**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Bind a valid server certificate to every HTTPS listener.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

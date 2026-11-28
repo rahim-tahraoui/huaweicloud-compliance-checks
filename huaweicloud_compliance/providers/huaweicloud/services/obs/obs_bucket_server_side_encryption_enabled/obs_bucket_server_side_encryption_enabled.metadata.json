@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_server_side_encryption_enabled",
+  "CheckTitle": "OBS bucket server-side encryption is enabled",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should encrypt objects on the server side by default (**SSE-KMS** or **SSE-OBS**).",
+  "Risk": "Unencrypted objects are exposed if the underlying storage or a copy of the data is accessed outside the service.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **Encryption** and enable **server-side encryption**.\n4. Choose **KMS** (or OBS-managed keys) and save.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable default server-side encryption on every OBS bucket.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.002. A bucket without an encryption configuration fails; any algorithm passes. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

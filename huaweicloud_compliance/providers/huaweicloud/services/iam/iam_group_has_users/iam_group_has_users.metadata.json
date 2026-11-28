@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_group_has_users",
+  "CheckTitle": "Every IAM user group has at least one user",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "Each **user group** should contain **at least one IAM user**. Empty groups that carry permissions are unused access paths that can be filled by mistake.",
+  "Risk": "Empty groups with permissions are easy to forget; anyone later added gets those permissions without a review.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM KeystoneDeleteGroup --group_id=<group_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > User Groups**.\\n3. Add the intended users to empty groups or delete groups that are not needed.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Add users to every user group or delete empty groups.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.021. Reports MANUAL for a group whose members cannot be read."
+}

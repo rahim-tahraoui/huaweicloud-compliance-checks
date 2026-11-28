@@ -1,0 +1,31 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/vpc_local_data.json (with local_data/vpc_local_audit_config.yaml as the user config), worked out by hand from the scenarios. A resource that is missing here is expected to be SKIPPED by that check (for example network ACLs that are switched off or bound to no subnet, and peerings that are not ACTIVE). Statuses that need a different scenario are covered by VARIANTS in test_vpc_checks_local_data.py.",
+  "vpc_flow_log_enabled": {
+    "vpc-prod": "PASS",
+    "vpc-dev": "FAIL",
+    "vpc-legacy": "FAIL",
+    "vpc-sa": "PASS",
+    "vpc-sa2": "FAIL"
+  },
+  "vpc_network_acl_restricts_risky_ports": {
+    "acl-db": "PASS",
+    "acl-noingress": "PASS",
+    "acl-shadow": "FAIL",
+    "acl-web": "FAIL",
+    "acl-sa": "PASS"
+  },
+  "vpc_peering_least_privilege": {
+    "pc-dev-legacy": "FAIL",
+    "pc-quiet": "PASS",
+    "pc-prod-dev": "PASS",
+    "pc-prod-partner": "FAIL",
+    "pc-sa": "PASS"
+  },
+  "vpc_security_group_required_tags": {
+    "sg-db": "FAIL",
+    "sg-default": "FAIL",
+    "sg-untagged": "FAIL",
+    "sg-web": "PASS",
+    "sg-sa": "PASS"
+  }
+}

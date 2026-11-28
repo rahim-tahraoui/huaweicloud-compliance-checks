@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_certificate_expiring_soon",
+  "CheckTitle": "ELB certificates should not expire within the warning period",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that certificates stored in **Elastic Load Balance** do not expire within the next **30 days** (configurable with `elb_certificate_expiry_days`). Certificates that have already expired are reported by `elb_certificate_not_expired`.",
+  "Risk": "A certificate that expires without being renewed makes HTTPS clients reject connections and causes an outage. A warning period gives time to renew and replace it.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_zs_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance > Certificates**.\n3. Renew or replace certificates that expire soon.\n4. Update the listeners that use them.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Renew certificates before they expire and update the listeners that use them. Consider an automated renewal process.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

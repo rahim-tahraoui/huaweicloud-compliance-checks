@@ -1,0 +1,71 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/cbr_local_data.json, worked out by hand. A resource that is missing here is expected to be SKIPPED (no finding) by that check, for example vaults without EVS disks for the disk encryption check and the replication target vault for the policy checks.",
+  "cbr_vault_disks_encrypted": {
+    "v-good": "PASS",
+    "v-weak": "FAIL",
+    "v-unknown": "MANUAL",
+    "v-eu": "PASS",
+    "123456789012-cbr-vaults": "MANUAL"
+  },
+  "cbr_backup_deletion_double_confirmation_enabled": {
+    "123456789012-critical-operation-protection": "FAIL"
+  },
+  "cbr_cross_region_replication_enabled": {
+    "v-good": "PASS",
+    "v-weak": "FAIL",
+    "v-unknown": "FAIL",
+    "v-nopolicy": "FAIL",
+    "v-eu": "PASS",
+    "v-cn": "MANUAL",
+    "123456789012-cbr-vaults": "MANUAL",
+    "123456789012-cbr-policies": "MANUAL"
+  },
+  "cbr_vault_backup_locking_enabled": {
+    "v-good": "PASS",
+    "v-weak": "FAIL",
+    "v-unknown": "MANUAL",
+    "v-replica": "PASS",
+    "v-nopolicy": "PASS",
+    "v-eu": "PASS",
+    "v-cn": "PASS",
+    "123456789012-cbr-vaults": "MANUAL"
+  },
+  "cbr_vault_multi_az_enabled": {
+    "v-good": "PASS",
+    "v-weak": "FAIL",
+    "v-unknown": "MANUAL",
+    "v-replica": "FAIL",
+    "v-nopolicy": "PASS",
+    "v-eu": "PASS",
+    "v-cn": "PASS",
+    "123456789012-cbr-vaults": "MANUAL"
+  },
+  "cbr_vault_backup_policy_enabled": {
+    "v-good": "PASS",
+    "v-weak": "FAIL",
+    "v-unknown": "PASS",
+    "v-nopolicy": "FAIL",
+    "v-eu": "PASS",
+    "v-cn": "MANUAL",
+    "123456789012-cbr-vaults": "MANUAL",
+    "123456789012-cbr-policies": "MANUAL"
+  },
+  "cbr_backup_policy_frequency_sufficient": {
+    "p-daily": "PASS",
+    "p-weekly": "FAIL",
+    "p-unbound-perm": "PASS",
+    "p-count": "PASS",
+    "p-badrule": "MANUAL",
+    "p-eu": "PASS",
+    "123456789012-cbr-policies": "MANUAL"
+  },
+  "cbr_backup_retention_sufficient": {
+    "p-daily": "PASS",
+    "p-weekly": "FAIL",
+    "p-unbound-perm": "PASS",
+    "p-count": "FAIL",
+    "p-badrule": "PASS",
+    "p-eu": "PASS",
+    "123456789012-cbr-policies": "MANUAL"
+  }
+}

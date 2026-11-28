@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "obs_bucket_url_validation_enabled",
+  "CheckTitle": "OBS bucket URL validation is enabled",
+  "CheckType": [],
+  "ServiceName": "obs",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**OBS buckets** should use **URL validation** (anti-hotlinking): the bucket policy restricts access by the **Referer** of the request.",
+  "Risk": "Without URL validation, other sites can embed or hotlink your objects and consume your traffic.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Object Storage Service** and select the bucket.\n3. Open **URL Validation** and add the allowed Referer domains.\n4. Save the change.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Configure URL validation on buckets that serve content to browsers.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.OBS.009. URL validation is detected as a bucket policy statement with a Referer condition. A setting that cannot be read (missing OBS permissions, or the API answer has no matching field) reports MANUAL. If the bucket list cannot be read one MANUAL finding is reported."
+}

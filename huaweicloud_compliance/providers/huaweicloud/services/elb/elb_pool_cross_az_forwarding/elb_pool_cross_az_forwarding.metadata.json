@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_pool_cross_az_forwarding",
+  "CheckTitle": "ELB backend pools should allow cross-AZ traffic forwarding",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **ELB backend pools** can forward traffic to servers in other **availability zones**. A pool with **AZ affinity** on must use a fallback strategy that leaves the local AZ when it is unhealthy.",
+  "Risk": "If traffic is kept inside one AZ, a fault in that AZ interrupts the service even when healthy servers exist in other AZs, and the servers in one AZ can become overloaded.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_jt_0023.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance > Backend Server Groups** and open the group.\n3. Edit the group and turn **AZ Affinity** off, or set the **unhealthy fallback strategy** to forward to healthy servers in other AZs.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Turn AZ affinity off, or choose a fallback strategy that forwards to healthy servers in other AZs when the local AZ falls below its healthy threshold.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.008. Based on the AZ affinity settings of the pool (az_affinity): cross-AZ forwarding is considered off only when AZ affinity is on with the local-AZ fallback."
+}

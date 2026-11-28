@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# CBR audit configuration
+#
+# Parameters read by the CBR checks. The CBR service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+#   cbr_backup_policy_frequency_sufficient -> cbr_backup_max_interval_hours
+#   cbr_backup_retention_sufficient        -> cbr_min_retention_days
+#
+# Every other CBR check works without any input.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: cbr_backup_policy_frequency_sufficient   (Huawei baseline: HC.CBR.007)
+  # The longest time between two scheduled backups of a policy, in hours. 24 means "at least
+  # one backup per day"; use 168 for "at least one per week".
+  # Accepts: a number greater than 0.
+  cbr_backup_max_interval_hours: 24
+
+  # Check: cbr_backup_retention_sufficient   (Huawei baseline: HC.CBR.008)
+  # The shortest time a backup must be kept, in days. A policy that never cleans up
+  # its backups always passes.
+  # Accepts: a number greater than 0.
+  cbr_min_retention_days: 35

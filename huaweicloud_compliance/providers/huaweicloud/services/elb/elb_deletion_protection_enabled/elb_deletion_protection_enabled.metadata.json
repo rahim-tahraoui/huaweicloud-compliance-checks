@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_deletion_protection_enabled",
+  "CheckTitle": "ELB load balancers should have deletion protection enabled",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **Elastic Load Balancer** instances have **deletion protection** enabled (`deletion_protection_enable`).",
+  "Risk": "Without **deletion protection**, a load balancer can be deleted accidentally or maliciously, causing a service outage.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_lb_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance**.\n3. Select the **load balancer** and open its basic information.\n4. Enable **Deletion Protection**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable deletion protection on all production load balancers.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

@@ -1,0 +1,693 @@
+{
+  "_readme": "Local IAM data for local tests. Each section has the shape of the matching Huawei Cloud IAM API response (field names and nesting follow huaweicloudsdkiam.v3.model). IDs are readable on purpose. Nothing here is real. Times are written relative to the frozen test clock 2026-11-08 00:00:00 UTC.",
+  "identity": {
+    "domain_id": "123456789012",
+    "caller_user_id": "root-0001"
+  },
+  "password_policy": {
+    "minimum_password_length": 8,
+    "maximum_password_length": 32,
+    "minimum_password_age": 0,
+    "password_validity_period": 90,
+    "password_char_combination": 2,
+    "maximum_consecutive_identical_chars": 0,
+    "number_of_recent_passwords_disallowed": 5,
+    "password_not_username_or_invert": false
+  },
+  "protect_policy": {
+    "operation_protection": true,
+    "scene": "mobile",
+    "allow_user": {
+      "manage_accesskey": true,
+      "manage_email": true,
+      "manage_mobile": true,
+      "manage_password": true
+    }
+  },
+  "login_policy": {
+    "account_validity_period": 0,
+    "login_failed_times": 5,
+    "lockout_duration": 15,
+    "period_with_login_failures": 15,
+    "session_timeout": 120,
+    "show_recent_login_info": true
+  },
+  "console_acl_policy": {
+    "allow_address_netmasks": [
+      {
+        "address_netmask": "192.168.0.0/16",
+        "description": "office"
+      }
+    ],
+    "allow_ip_ranges": [],
+    "allow_address_netmasks_ipv6": [],
+    "allow_ip_ranges_ipv6": []
+  },
+  "api_acl_policy": {
+    "allow_address_netmasks": [
+      {
+        "address_netmask": "0.0.0.0/0",
+        "description": "default"
+      }
+    ],
+    "allow_ip_ranges": [],
+    "allow_vpc_endpoints": []
+  },
+  "users": [
+    {
+      "id": "u-alice",
+      "name": "alice",
+      "enabled": true,
+      "access_mode": "default",
+      "pwd_status": false,
+      "password_expires_at": "2027-01-07T00:00:00.000000Z",
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-bob",
+      "name": "bob",
+      "enabled": true,
+      "access_mode": "default",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-carol",
+      "name": "carol",
+      "enabled": true,
+      "access_mode": "programmatic",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-dave",
+      "name": "dave",
+      "enabled": false,
+      "access_mode": "default",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-erin",
+      "name": "erin",
+      "enabled": true,
+      "access_mode": "default",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-frank",
+      "name": "frank",
+      "enabled": true,
+      "access_mode": "default",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    },
+    {
+      "id": "u-gina",
+      "name": "gina",
+      "enabled": true,
+      "access_mode": "console",
+      "pwd_status": false,
+      "password_expires_at": null,
+      "domain_id": "123456789012",
+      "pwd_strength": "high"
+    }
+  ],
+  "user_details": {
+    "root-0001": {
+      "id": "root-0001",
+      "name": "account-owner",
+      "enabled": true,
+      "access_mode": "default",
+      "is_domain_owner": true,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2025-06-01T00:00:00.000000Z"
+    },
+    "u-alice": {
+      "id": "u-alice",
+      "name": "alice",
+      "enabled": true,
+      "access_mode": "default",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2026-10-09T08:00:00.000000Z"
+    },
+    "u-bob": {
+      "id": "u-bob",
+      "name": "bob",
+      "enabled": true,
+      "access_mode": "default",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2026-01-15 08:00:00"
+    },
+    "u-carol": {
+      "id": "u-carol",
+      "name": "carol",
+      "enabled": true,
+      "access_mode": "programmatic",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false
+    },
+    "u-dave": {
+      "id": "u-dave",
+      "name": "dave",
+      "enabled": true,
+      "access_mode": "default",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2024-01-01T00:00:00.000000Z"
+    },
+    "u-erin": {
+      "id": "u-erin",
+      "name": "erin",
+      "enabled": true,
+      "access_mode": "default",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2026-09-01T00:00:00.000000Z"
+    },
+    "u-frank": {
+      "id": "u-frank",
+      "name": "frank",
+      "enabled": true,
+      "access_mode": "default"
+    },
+    "u-gina": {
+      "id": "u-gina",
+      "name": "gina",
+      "enabled": true,
+      "access_mode": "console",
+      "is_domain_owner": false,
+      "create_time": "2025-01-01T00:00:00.000000Z",
+      "pwd_status": false,
+      "pwd_create_time": "2026-10-30T00:00:00.000000Z"
+    }
+  },
+  "access_keys": {
+    "root-0001": [
+      {
+        "user_id": "",
+        "access": "ROOTAKIA1234567890AB",
+        "status": "active",
+        "create_time": "2025-03-01T00:00:00.000000Z",
+        "description": "legacy root key"
+      }
+    ],
+    "u-alice": [
+      {
+        "user_id": "",
+        "access": "ALICEAK00000000NEW1",
+        "status": "active",
+        "create_time": "2026-10-20T00:00:00.000000Z",
+        "description": ""
+      },
+      {
+        "user_id": "",
+        "access": "ALICEAK00000000OLD2",
+        "status": "active",
+        "create_time": "2026-04-01T00:00:00.000000Z",
+        "description": ""
+      }
+    ],
+    "u-bob": [],
+    "u-carol": [
+      {
+        "user_id": "",
+        "access": "CAROLAK0000000000001",
+        "status": "active",
+        "create_time": "2026-10-29 00:00:00",
+        "description": ""
+      }
+    ],
+    "u-dave": [
+      {
+        "user_id": "",
+        "access": "DAVEAK000000000INACT",
+        "status": "inactive",
+        "create_time": "2025-01-01T00:00:00.000000Z",
+        "description": ""
+      }
+    ],
+    "u-frank": [],
+    "u-gina": []
+  },
+  "access_key_errors": [
+    "u-erin"
+  ],
+  "mfa_devices": [
+    {
+      "serial_number": "mfa-alice",
+      "user_id": "u-alice"
+    },
+    {
+      "serial_number": "mfa-gina",
+      "user_id": "u-gina"
+    }
+  ],
+  "login_protects": [
+    {
+      "user_id": "u-alice",
+      "enabled": true,
+      "verification_method": "vmfa"
+    },
+    {
+      "user_id": "u-carol",
+      "enabled": false,
+      "verification_method": "mobile"
+    },
+    {
+      "user_id": "u-erin",
+      "enabled": true,
+      "verification_method": "email"
+    },
+    {
+      "user_id": "u-gina",
+      "enabled": true,
+      "verification_method": "vmfa"
+    }
+  ],
+  "root_login_protect": {
+    "user_id": "root-0001",
+    "enabled": true,
+    "verification_method": "vmfa"
+  },
+  "groups": [
+    {
+      "id": "g-admins",
+      "name": "admins",
+      "description": "break glass",
+      "domain_id": "123456789012"
+    },
+    {
+      "id": "g-developers",
+      "name": "developers",
+      "description": "",
+      "domain_id": "123456789012"
+    },
+    {
+      "id": "g-readonly",
+      "name": "readonly-users",
+      "description": "",
+      "domain_id": "123456789012"
+    },
+    {
+      "id": "g-empty",
+      "name": "legacy-empty",
+      "description": "unused",
+      "domain_id": "123456789012"
+    },
+    {
+      "id": "g-members-error",
+      "name": "members-unreadable",
+      "description": "",
+      "domain_id": "123456789012"
+    }
+  ],
+  "group_members": {
+    "g-admins": [
+      {
+        "id": "u-alice",
+        "name": "alice"
+      }
+    ],
+    "g-developers": [
+      {
+        "id": "u-bob",
+        "name": "bob"
+      },
+      {
+        "id": "u-carol",
+        "name": "carol"
+      }
+    ],
+    "g-readonly": [
+      {
+        "id": "u-frank",
+        "name": "frank"
+      }
+    ],
+    "g-empty": []
+  },
+  "group_member_errors": [
+    "g-members-error"
+  ],
+  "agencies": [
+    {
+      "id": "ag-audit",
+      "name": "cross-account-audit",
+      "trust_domain_id": "999",
+      "trust_domain_name": "auditor-co",
+      "duration": "FOREVER",
+      "description": ""
+    },
+    {
+      "id": "ag-ops",
+      "name": "ops-agency",
+      "trust_domain_id": "888",
+      "trust_domain_name": "ops-co",
+      "duration": "FOREVER",
+      "description": ""
+    },
+    {
+      "id": "ag-plain",
+      "name": "unmanaged-agency",
+      "trust_domain_id": "777",
+      "trust_domain_name": "x-co",
+      "duration": "FOREVER",
+      "description": ""
+    }
+  ],
+  "system_roles": [
+    {
+      "id": "r-te-admin",
+      "name": "te_admin",
+      "display_name": "Tenant Administrator",
+      "type": "AX",
+      "policy": {
+        "version": "1.0",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "*:*:*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-readonly",
+      "name": "readonly",
+      "display_name": "Tenant Guest",
+      "type": "AA",
+      "policy": {
+        "version": "1.0",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "*:*:get*",
+              "*:*:list*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-secu-admin",
+      "name": "secu_admin",
+      "display_name": "Security Administrator",
+      "type": "AX"
+    }
+  ],
+  "custom_policies": [
+    {
+      "id": "cp-wildcard",
+      "name": "custom_wildcard",
+      "display_name": "wildcard-policy",
+      "type": "AX",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "*:*"
+            ],
+            "resource": [
+              "*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp-ecs-all",
+      "name": "custom_ecs_all",
+      "display_name": "ecs-all-actions",
+      "type": "XA",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "ecs:*:*"
+            ],
+            "resource": [
+              "*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp-obs-read",
+      "name": "custom_obs_read",
+      "display_name": "obs-read",
+      "type": "AX",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "obs:bucket:GetBucketLocation",
+              "obs:object:GetObject"
+            ],
+            "resource": [
+              "obs:*:*:bucket:data-*",
+              "obs:*:*:object:data-*/*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp-ecs-scoped",
+      "name": "custom_ecs_scoped",
+      "display_name": "ecs-all-scoped",
+      "type": "XA",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "ecs:*:*"
+            ],
+            "resource": [
+              "ecs:*:*:server:abc-*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp-deny-all",
+      "name": "custom_deny_all",
+      "display_name": "deny-all",
+      "type": "AX",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Deny",
+            "action": [
+              "*:*"
+            ],
+            "resource": [
+              "*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cp-no-resource",
+      "name": "custom_no_resource",
+      "display_name": "all-vpc-no-resource",
+      "type": "XA",
+      "policy": {
+        "version": "1.1",
+        "statement": [
+          {
+            "effect": "Allow",
+            "action": [
+              "vpc:*:*"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "permissions_by_id": {
+    "p-ecs-common": {
+      "id": "p-ecs-common",
+      "name": "ecs_common",
+      "display_name": "ECS CommonOperations",
+      "flag": "fine_grained",
+      "type": "XA"
+    },
+    "p-readonlyaccess": {
+      "id": "p-readonlyaccess",
+      "name": "readonly_access",
+      "display_name": "ReadOnlyAccess",
+      "flag": "fine_grained",
+      "type": "AA"
+    },
+    "p-obs-admin": {
+      "id": "p-obs-admin",
+      "name": "obs_admin",
+      "display_name": "OBS Administrator",
+      "flag": "fine_grained",
+      "type": "AX"
+    }
+  },
+  "role_assignments": {
+    "domain": [
+      {
+        "group": {
+          "id": "g-admins"
+        },
+        "role": {
+          "id": "r-te-admin"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      },
+      {
+        "agency": {
+          "id": "ag-audit"
+        },
+        "role": {
+          "id": "p-readonlyaccess"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      },
+      {
+        "group": {
+          "id": "g-developers"
+        },
+        "role": {
+          "id": "p-obs-admin"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      },
+      {
+        "user": {
+          "id": "u-frank"
+        },
+        "role": {
+          "id": "p-obs-admin"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      }
+    ],
+    "all_projects": [
+      {
+        "group": {
+          "id": "g-readonly"
+        },
+        "role": {
+          "id": "r-readonly"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      },
+      {
+        "group": {
+          "id": "g-developers"
+        },
+        "role": {
+          "id": "cp-obs-read"
+        },
+        "scope": {
+          "domain": {
+            "id": "123456789012"
+          }
+        }
+      }
+    ],
+    "project": [
+      {
+        "group": {
+          "id": "g-developers"
+        },
+        "role": {
+          "id": "p-ecs-common"
+        },
+        "scope": {
+          "project": {
+            "id": "proj-1"
+          }
+        }
+      },
+      {
+        "user": {
+          "id": "u-bob"
+        },
+        "role": {
+          "id": "cp-ecs-scoped"
+        },
+        "scope": {
+          "project": {
+            "id": "proj-1"
+          }
+        }
+      }
+    ],
+    "enterprise_project": [
+      {
+        "user": {
+          "id": "u-gina"
+        },
+        "role": {
+          "id": "r-te-admin"
+        },
+        "scope": {
+          "enterprise_project": {
+            "id": "ep-1"
+          }
+        }
+      }
+    ]
+  }
+}

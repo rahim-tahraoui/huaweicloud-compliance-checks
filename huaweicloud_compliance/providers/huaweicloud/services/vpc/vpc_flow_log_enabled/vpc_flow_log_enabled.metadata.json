@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "vpc_flow_log_enabled",
+  "CheckTitle": "VPC flow logging is enabled",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Every **VPC** should have an enabled **flow log** that records its traffic to **Log Tank Service (LTS)**. A VPC passes when it has an active VPC-level flow log, or when every one of its subnets has an active subnet-level flow log. Which traffic types count is set with `vpc_flow_log_traffic_types` (default `all`).",
+  "Risk": "Without **flow logs** there is no record of which addresses talked to your resources, so port scans, data exfiltration and lateral movement go unnoticed and cannot be investigated afterwards.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-vpc/vpc_flowlog_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud VPC CreateFlowLog --flow_log.name=<name> --flow_log.resource_type=vpc --flow_log.resource_id=<vpc_id> --flow_log.traffic_type=all --flow_log.log_group_id=<lts_group_id> --flow_log.log_topic_id=<lts_topic_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Virtual Private Cloud > VPC Flow Logs**.\\n3. Click **Create Flow Log**.\\n4. Select the **VPC** (or its subnets) as the resource, set **Filter** to `All`, choose an LTS **log group** and **log topic**.\\n5. Click **OK**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable flow logs that capture all traffic for every VPC.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.VPC.001. Port-level flow logs are not counted. A flow log counts only when its admin state is on and its status is ACTIVE. Change the accepted traffic types with vpc_flow_log_traffic_types in the audit config. Reports MANUAL when flow logs or subnets cannot be read."
+}

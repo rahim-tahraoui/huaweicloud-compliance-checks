@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "kms_key_algorithm_secure",
+  "CheckTitle": "KMS keys use AES_256 or a more secure key algorithm",
+  "CheckType": [],
+  "ServiceName": "kms",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "security",
+  "Description": "Every **KMS key** should use an accepted **algorithm**: `AES_256` for symmetric keys and, for asymmetric keys, a size that gives at least 128 bits of security (`RSA_3072`, `RSA_4096`, `EC_P384`). The accepted list is set with `kms_allowed_key_specs`. Keys waiting for deletion are not evaluated.",
+  "Risk": "A key with a short or weak algorithm (for example `RSA_2048`, `EC_P256` or `SM4`) gives less protection against brute force and future attacks on the data it encrypts. The algorithm cannot be changed after the key is created, so data must be re-encrypted with a new key.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud KMS CreateKey --body.key_alias=<alias> --body.key_spec=AES_256 --body.key_usage=ENCRYPT_DECRYPT",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Data Encryption Workshop > Key Management Service**.\\n3. Click **Create Key** and choose **Algorithm** `AES_256` (or an accepted asymmetric size).\\n4. Re-encrypt the data that uses the old key with the new key.\\n5. Schedule the old key for deletion after nothing uses it any more.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Create keys with AES_256 (or RSA_3072 or larger) and move data from keys with weaker algorithms.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.DEW.006. Only works on a real account because the key list is read with key_spec=ALL; without it the API returns AES_256 keys only. Change the accepted algorithms with kms_allowed_key_specs. Reports MANUAL when the keys cannot be read or the algorithm is not returned."
+}

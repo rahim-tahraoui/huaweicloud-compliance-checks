@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_geolocation_policy_configured",
+  "CheckTitle": "WAF geolocation access control is configured",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "A WAF **protection policy** should use **geolocation access control**: the switch is on and at least one enabled rule allows or blocks traffic by country or region. Only policies bound to a domain are evaluated, unless `waf_evaluate_unbound_policies` is true.",
+  "Risk": "Without geolocation rules, traffic from regions where you have no users or that are a known source of attacks reaches the application, which widens the exposure to scanning and brute force.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF CreateGeoipRule --policy_id=<policy_id> --name=<rule_name> --geoip=<region_codes> --white=0",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Policies**, select the policy and choose **Geolocation Access Control**.\\n4. Switch the protection **on** and **Add Rule** for the regions to allow or block.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable geolocation access control and add at least one rule to every policy in use.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.003. Reports MANUAL when the policies or their rules cannot be read."
+}

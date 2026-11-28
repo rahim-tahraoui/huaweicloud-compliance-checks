@@ -1,0 +1,222 @@
+{
+  "_readme": "Expected status per check and resource, worked out by hand from the scenarios in local_data/elb_local_data.json. A resource that is missing here is expected to be SKIPPED (no finding) by that check. Checks run with the clock frozen at 2026-11-08 00:00:00 UTC (LOCAL_NOW in local_cloud.py).",
+  "elb_public_exposure": {
+    "lb-01-public-ok": "FAIL",
+    "lb-02-public-eip": "FAIL",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-05-minimal": "PASS",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_without_vpc": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "PASS",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-05-minimal": "PASS",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_deletion_protection_enabled": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "FAIL",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-05-minimal": "PASS",
+    "lb-eu-01-private": "FAIL"
+  },
+  "elb_operating_status_normal": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "PASS",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_listener_public_http_without_https": {
+    "l-http-redirect": "PASS",
+    "l-http-public-noredirect": "FAIL",
+    "l-http-redirect-to-http": "FAIL",
+    "l-http-disabled-redirect": "FAIL",
+    "l-http-private": "PASS",
+    "l-eu-http": "PASS"
+  },
+  "elb_listener_weak_tls_policy": {
+    "l-https-good": "PASS",
+    "l-https-weak": "FAIL",
+    "l-https-weak-tls11": "FAIL",
+    "l-https-nocert": "PASS",
+    "l-https-custom-weak": "FAIL",
+    "l-https-custom-strong": "PASS",
+    "l-tls-weak": "FAIL",
+    "l-https-orphan-policy": "FAIL"
+  },
+  "elb_listener_https_has_certificate": {
+    "l-https-good": "PASS",
+    "l-https-weak": "PASS",
+    "l-https-weak-tls11": "PASS",
+    "l-https-nocert": "FAIL",
+    "l-https-custom-weak": "PASS",
+    "l-https-custom-strong": "PASS",
+    "l-https-orphan-policy": "PASS",
+    "l-https-no-policy": "PASS"
+  },
+  "elb_certificate_not_expired": {
+    "cert-valid-1": "PASS",
+    "cert-valid-2": "PASS",
+    "cert-expired-1": "FAIL",
+    "cert-expired-2": "FAIL",
+    "cert-client-ca": "PASS",
+    "cert-expiring-10d": "PASS",
+    "cert-expiring-on-limit": "PASS",
+    "cert-expiring-space-format": "PASS"
+  },
+  "elb_pool_has_health_monitor": {
+    "pool-ok": "PASS",
+    "pool-no-monitor": "FAIL",
+    "pool-no-members": "PASS",
+    "pool-bare": "FAIL",
+    "pool-many": "PASS",
+    "pool-eu": "FAIL"
+  },
+  "elb_pool_has_members": {
+    "pool-ok": "PASS",
+    "pool-no-monitor": "PASS",
+    "pool-no-members": "FAIL",
+    "pool-bare": "FAIL",
+    "pool-many": "PASS",
+    "pool-eu": "PASS"
+  },
+  "elb_pool_member_healthy": {
+    "m-ok-1": "PASS",
+    "m-ok-2": "FAIL",
+    "m-many-1": "PASS",
+    "m-many-2": "PASS",
+    "m-many-3": "FAIL",
+    "m-many-4": "PASS",
+    "m-many-5": "PASS",
+    "m-eu-1": "PASS"
+  },
+  "elb_health_monitor_enabled": {
+    "hm-ok": "PASS",
+    "hm-disabled": "FAIL"
+  },
+  "elb_access_logging_enabled": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "FAIL",
+    "lb-03-private": "FAIL",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-05-minimal": "FAIL",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_loadbalancer_has_listeners": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "PASS",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-05-minimal": "PASS",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_listener_has_default_pool": {
+    "l-https-good": "PASS",
+    "l-http-redirect": "PASS",
+    "l-http-public-noredirect": "PASS",
+    "l-http-redirect-to-http": "PASS",
+    "l-http-disabled-redirect": "FAIL",
+    "l-https-weak": "FAIL",
+    "l-https-weak-tls11": "FAIL",
+    "l-https-nocert": "FAIL",
+    "l-http-private": "FAIL",
+    "l-tcp-db": "FAIL",
+    "l-https-custom-weak": "FAIL",
+    "l-https-custom-strong": "PASS",
+    "l-tls-weak": "FAIL",
+    "l-https-orphan-policy": "FAIL",
+    "l-https-no-policy": "FAIL",
+    "l-eu-http": "PASS"
+  },
+  "elb_certificate_expiring_soon": {
+    "cert-valid-1": "PASS",
+    "cert-valid-2": "PASS",
+    "cert-client-ca": "PASS",
+    "cert-expiring-10d": "FAIL",
+    "cert-expiring-on-limit": "PASS",
+    "cert-expiring-space-format": "FAIL"
+  },
+  "elb_listener_access_control_enabled": {
+    "l-https-good": "PASS",
+    "l-http-redirect": "PASS",
+    "l-http-public-noredirect": "FAIL",
+    "l-http-redirect-to-http": "FAIL",
+    "l-http-disabled-redirect": "FAIL",
+    "l-https-weak": "FAIL",
+    "l-https-weak-tls11": "FAIL",
+    "l-https-nocert": "FAIL",
+    "l-http-private": "PASS",
+    "l-tcp-db": "PASS",
+    "l-https-custom-weak": "FAIL",
+    "l-https-custom-strong": "FAIL",
+    "l-tls-weak": "FAIL",
+    "l-https-orphan-policy": "FAIL",
+    "l-https-no-policy": "FAIL",
+    "l-eu-http": "FAIL"
+  },
+  "elb_certificate_managed_in_ccm": {
+    "cert-valid-1": "PASS",
+    "cert-valid-2": "FAIL",
+    "cert-expired-1": "FAIL"
+  },
+  "elb_listener_encrypted_protocol": {
+    "l-https-good": "PASS",
+    "l-http-redirect": "PASS",
+    "l-http-public-noredirect": "FAIL",
+    "l-http-redirect-to-http": "FAIL",
+    "l-http-disabled-redirect": "FAIL",
+    "l-https-weak": "PASS",
+    "l-https-weak-tls11": "PASS",
+    "l-https-nocert": "PASS",
+    "l-http-private": "FAIL",
+    "l-tcp-db": "FAIL",
+    "l-https-custom-weak": "PASS",
+    "l-https-custom-strong": "PASS",
+    "l-tls-weak": "PASS",
+    "l-https-orphan-policy": "PASS",
+    "l-https-no-policy": "PASS",
+    "l-eu-http": "FAIL"
+  },
+  "elb_pool_cross_az_forwarding": {
+    "pool-ok": "PASS",
+    "pool-no-monitor": "PASS",
+    "pool-no-members": "PASS",
+    "pool-bare": "PASS",
+    "pool-many": "FAIL",
+    "pool-eu": "PASS"
+  },
+  "elb_loadbalancer_multi_az": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "PASS",
+    "lb-03-private": "PASS",
+    "lb-04-no-vpc-frozen": "FAIL",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_loadbalancer_waf_protected": {
+    "lb-01-public-ok": "PASS",
+    "lb-02-public-eip": "FAIL",
+    "lb-03-private": "FAIL",
+    "lb-05-minimal": "FAIL",
+    "lb-eu-01-private": "PASS"
+  },
+  "elb_listener_recommended_security_policy": {
+    "l-https-good": "PASS",
+    "l-https-weak": "FAIL",
+    "l-https-weak-tls11": "FAIL",
+    "l-https-nocert": "PASS",
+    "l-https-custom-weak": "FAIL",
+    "l-https-custom-strong": "PASS",
+    "l-tls-weak": "FAIL",
+    "l-https-orphan-policy": "FAIL"
+  },
+  "elb_pool_deregistration_delay_enabled": {
+    "pool-many": "PASS",
+    "pool-no-monitor": "PASS",
+    "pool-no-members": "FAIL"
+  }
+}

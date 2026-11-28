@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_certificate_not_expired",
+  "CheckTitle": "ELB certificates should not be expired",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that certificates stored in **Elastic Load Balance** have not passed their `expire_time`.",
+  "Risk": "An expired certificate makes HTTPS clients reject connections or show security warnings, and trains users to bypass certificate errors.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_zs_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance > Certificates**.\n3. Replace expired certificates with renewed ones and update the listeners.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Renew or replace expired certificates and delete the ones that are no longer used.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

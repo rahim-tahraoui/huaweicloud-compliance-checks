@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_pool_has_health_monitor",
+  "CheckTitle": "ELB backend pools should have a health monitor",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that every **ELB backend pool** has a **health monitor** (`healthmonitor_id`).",
+  "Risk": "Without a health monitor the load balancer keeps sending traffic to failed backends, which causes errors and reduces availability.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_hc_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the backend server group.\n3. Enable **Health Check** and configure protocol, interval and timeout.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Create a health monitor for each backend pool.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

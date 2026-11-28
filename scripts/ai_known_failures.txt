@@ -1,0 +1,6 @@
+# Failures that exist in the repository BEFORE any AI change (verified 2026-11-28, Python 3.12).
+# ai_selfcheck.py reports these as warnings, not regressions. Do not "fix" them as a side effect of other work;
+# fix them only when the user asks (see AGENTS.md > Known issues).
+tests/config/service_audit_config_test.py::TestCtsAuditConfigFile::test_the_default_directory_ships_the_cts_file
+tests/config/service_audit_config_test.py::TestCtsAuditConfigFile::test_the_file_matches_the_built_in_defaults_of_the_checks
+tests/core/cli_smoke_test.py::test_all_check_metadata_loads

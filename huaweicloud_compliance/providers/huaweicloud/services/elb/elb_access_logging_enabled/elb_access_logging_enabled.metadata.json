@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_access_logging_enabled",
+  "CheckTitle": "ELB load balancers should have access logging enabled",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **Elastic Load Balancers** send access logs to **LTS** (`log_group_id` and `log_topic_id` are set).",
+  "Risk": "Without access logs there is no record of who reached the load balancer and which requests were made, which makes incident investigation and abuse detection much harder.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_rz_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and select the load balancer.\n3. Open the **Access Logs** tab.\n4. Enable access logging and select an **LTS log group** and **log topic**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable access logging on every load balancer and send the logs to an LTS log group and topic.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

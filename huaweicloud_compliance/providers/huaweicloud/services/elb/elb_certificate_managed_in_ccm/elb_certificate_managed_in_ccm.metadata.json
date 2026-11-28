@@ -1,0 +1,37 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_certificate_managed_in_ccm",
+  "CheckTitle": "ELB listeners should use certificates managed in CCM",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that server certificates used by **ELB listeners** come from **Cloud Certificate Manager (CCM)** (`source` is `scm`) instead of being uploaded and managed by hand.",
+  "Risk": "Certificates that are uploaded manually have to be renewed and rotated by hand. Missed renewals cause HTTPS outages, and mishandled private keys can lead to certificate forgery.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/ccm/index.html",
+    "https://support.huaweicloud.com/intl/en-us/bestpractice-elb/elb_bp_1005.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance > Certificates** and add a certificate from **CCM**.\n3. Edit each HTTPS listener and select the CCM certificate.\n4. Delete the manually uploaded certificate once it is no longer used.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use certificates hosted in CCM for HTTPS listeners so renewal, key management and rotation are handled centrally.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.ELB.004. Only certificates that a listener uses are evaluated; CA (client) certificates are skipped."
+}

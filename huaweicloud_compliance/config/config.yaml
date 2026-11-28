@@ -1,0 +1,3 @@
+# Huawei Cloud Compliance Checks - audit configuration
+# Add Huawei Cloud specific check parameters here.
+huaweicloud: {}

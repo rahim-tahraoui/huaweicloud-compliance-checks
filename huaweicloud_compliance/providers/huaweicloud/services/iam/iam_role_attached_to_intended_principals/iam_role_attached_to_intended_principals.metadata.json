@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_role_attached_to_intended_principals",
+  "CheckTitle": "Roles are attached to the intended users, groups or agencies",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "Selected system **roles** (coarse-grained permissions such as Tenant Administrator or Tenant Guest) must be attached only to the **users, groups and agencies you intend**. Rules are set in `iam_role_intended_attachments`. Without rules the check reports MANUAL.",
+  "Risk": "Roles are broad. A role attached to the wrong principal grants far more access than intended.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM KeystoneDisassociateGroupWithDomainPermission --domain_id=<domain_id> --group_id=<group_id> --role_id=<role_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Permissions > Policies/Roles**, select the role and open **Authorization Records**.\\n3. Remove it from principals that should not have it and add it where it is missing.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Attach roles only to the intended principals and review the authorization records regularly.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.023. Input: iam_role_intended_attachments (list of {permission, users, groups, agencies}); names accept globs. Evaluates system roles only; use iam_policy_attached_to_intended_principals for policies."
+}

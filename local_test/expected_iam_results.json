@@ -1,0 +1,163 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/iam_local_data.json (with local_data/iam_local_audit_config.yaml as the user config), worked out by hand from the scenarios. A resource that is missing here is expected to be SKIPPED (no finding) by that check. Checks run with the clock frozen at 2026-11-08 00:00:00 UTC (LOCAL_NOW in iam_local_cloud.py). Statuses that need a different scenario are covered by VARIANTS in test_iam_checks_local_data.py.",
+  "iam_access_key_management_enabled": {
+    "123456789012-access-key-management": "PASS"
+  },
+  "iam_account_password_policy": {
+    "123456789012-password-policy": "FAIL"
+  },
+  "iam_acl_policy_configured": {
+    "123456789012-console-acl": "PASS",
+    "123456789012-api-acl": "FAIL"
+  },
+  "iam_agency_specified_policies_bound": {
+    "ag-audit": "PASS",
+    "ag-ops": "FAIL",
+    "ghost-agency": "FAIL"
+  },
+  "iam_group_has_users": {
+    "g-admins": "PASS",
+    "g-developers": "PASS",
+    "g-readonly": "PASS",
+    "g-empty": "FAIL",
+    "g-members-error": "MANUAL"
+  },
+  "iam_group_necessary_permissions": {
+    "g-admins": "PASS",
+    "g-developers": "PASS",
+    "g-readonly": "FAIL",
+    "g-empty": "FAIL",
+    "g-members-error": "FAIL"
+  },
+  "iam_login_policy_configured": {
+    "123456789012-login-policy": "FAIL"
+  },
+  "iam_operation_protection_enabled": {
+    "123456789012-operation-protection": "PASS"
+  },
+  "iam_password_policy_char_combination": {
+    "123456789012-password-policy": "FAIL"
+  },
+  "iam_password_policy_expires_passwords": {
+    "123456789012-password-policy": "PASS"
+  },
+  "iam_password_policy_minimum_age": {
+    "123456789012-password-policy": "FAIL"
+  },
+  "iam_password_policy_minimum_length": {
+    "123456789012-password-policy": "PASS"
+  },
+  "iam_password_policy_reuse_prevention": {
+    "123456789012-password-policy": "PASS"
+  },
+  "iam_password_policy_strength": {
+    "123456789012-password-policy": "FAIL"
+  },
+  "iam_policy_attached_to_intended_principals": {
+    "OBS Administrator": "FAIL",
+    "ECS CommonOperations": "PASS",
+    "ReadOnlyAccess": "FAIL"
+  },
+  "iam_policy_least_privilege": {
+    "cp-deny-all": "PASS",
+    "cp-ecs-all": "FAIL",
+    "cp-ecs-scoped": "PASS",
+    "cp-no-resource": "FAIL",
+    "cp-obs-read": "PASS",
+    "cp-wildcard": "FAIL"
+  },
+  "iam_policy_no_full_wildcard": {
+    "cp-deny-all": "PASS",
+    "cp-ecs-all": "PASS",
+    "cp-ecs-scoped": "PASS",
+    "cp-no-resource": "PASS",
+    "cp-obs-read": "PASS",
+    "cp-wildcard": "FAIL"
+  },
+  "iam_role_attached_to_intended_principals": {
+    "Tenant Administrator": "FAIL",
+    "Tenant Guest": "PASS"
+  },
+  "iam_root_access_key_disabled": {
+    "123456789012-root-user": "FAIL"
+  },
+  "iam_root_hardware_mfa_enabled": {
+    "123456789012-operation-protection": "PASS"
+  },
+  "iam_root_mfa_enabled": {
+    "123456789012-root-user": "PASS"
+  },
+  "iam_user_access_key_rotated": {
+    "u-alice": "FAIL",
+    "u-carol": "PASS",
+    "u-erin": "MANUAL"
+  },
+  "iam_user_console_access_without_access_key": {
+    "u-alice": "FAIL",
+    "u-bob": "PASS",
+    "u-dave": "FAIL",
+    "u-erin": "MANUAL",
+    "u-frank": "PASS",
+    "u-gina": "PASS"
+  },
+  "iam_user_disabled": {
+    "u-alice": "PASS",
+    "u-bob": "PASS",
+    "u-carol": "PASS",
+    "u-dave": "FAIL",
+    "u-erin": "PASS",
+    "u-frank": "PASS",
+    "u-gina": "PASS"
+  },
+  "iam_user_login_protection_enabled": {
+    "u-alice": "PASS",
+    "u-bob": "FAIL",
+    "u-carol": "FAIL",
+    "u-erin": "PASS",
+    "u-frank": "FAIL",
+    "u-gina": "PASS"
+  },
+  "iam_user_mfa_enabled": {
+    "u-alice": "PASS",
+    "u-bob": "FAIL",
+    "u-carol": "FAIL",
+    "u-dave": "FAIL",
+    "u-erin": "FAIL",
+    "u-frank": "FAIL",
+    "u-gina": "PASS"
+  },
+  "iam_user_no_administrator_permissions": {
+    "u-alice": "FAIL",
+    "u-bob": "MANUAL",
+    "u-carol": "MANUAL",
+    "u-dave": "MANUAL",
+    "u-erin": "MANUAL",
+    "u-frank": "MANUAL",
+    "u-gina": "FAIL"
+  },
+  "iam_user_password_age": {
+    "u-alice": "PASS",
+    "u-bob": "FAIL",
+    "u-erin": "PASS",
+    "u-frank": "MANUAL",
+    "u-gina": "PASS"
+  },
+  "iam_user_permissions_via_groups": {
+    "u-alice": "PASS",
+    "u-bob": "FAIL",
+    "u-carol": "PASS",
+    "u-dave": "PASS",
+    "u-erin": "PASS",
+    "u-frank": "FAIL",
+    "u-gina": "FAIL"
+  },
+  "iam_user_single_active_access_key": {
+    "u-alice": "FAIL",
+    "u-bob": "PASS",
+    "u-carol": "PASS",
+    "u-dave": "PASS",
+    "u-erin": "MANUAL",
+    "u-frank": "PASS",
+    "u-gina": "PASS"
+  }
+}

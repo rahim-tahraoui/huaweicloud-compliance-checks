@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_domain_has_protection_policy",
+  "CheckTitle": "Every protected domain has a protection policy",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Each **domain** added to WAF must be bound to an existing **protection policy**. A domain without a policy, or bound to a policy that no longer exists, has no rules to evaluate requests against.",
+  "Risk": "A domain without a protection policy is connected to WAF but nothing is enforced for it, so attacks pass through unfiltered.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdateHost --instance_id=<host_id> --policyid=<policy_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Website Settings**.\\n4. In the **Policy** column of the domain, click the policy name and select or create a policy.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Bind every domain to a protection policy.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.008. Reports MANUAL when domains or policies cannot be read."
+}

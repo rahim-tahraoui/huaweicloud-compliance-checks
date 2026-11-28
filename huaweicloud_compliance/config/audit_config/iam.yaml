@@ -1,0 +1,128 @@
+# ---------------------------------------------------------------------------
+# IAM audit configuration
+#
+# Parameters read by the IAM checks. The IAM service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each simple value below is also the built-in default of its check, so
+# deleting a line (or this file) does not change how the checks behave.
+#
+# Checks that need no input at all (they only read the account settings):
+#   iam_root_access_key_disabled (HC.IAM.001)   iam_user_login_protection_enabled (HC.IAM.009)
+#   iam_operation_protection_enabled (HC.IAM.010)   iam_user_console_access_without_access_key (HC.IAM.012)
+#   iam_user_single_active_access_key (HC.IAM.013)  iam_policy_no_full_wildcard (HC.IAM.014)
+#   iam_group_has_users (HC.IAM.021)                iam_user_permissions_via_groups (HC.IAM.024)
+#   iam_password_policy_reuse_prevention (HC.IAM.006) iam_password_policy_minimum_age (HC.IAM.008)
+#
+# Checks that need a list of rules (iam_agency_required_permissions,
+# iam_policy_intended_attachments, iam_role_intended_attachments) report MANUAL
+# until you fill in the rules, because only you know which permissions belong
+# to which agencies, users or groups.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Checks: iam_root_access_key_disabled, iam_root_mfa_enabled   (HC.IAM.001, HC.IAM.002)
+  # The user id of the account (root) user. It is detected automatically when you scan
+  # with the root account's credentials. When you scan with an IAM administrator, the
+  # root user cannot be discovered through the API, so write its id here
+  # (console: My Credentials, the user ID of the account itself).
+  # Accepts: a user id, or "" to auto-detect. Without a root user id both checks report MANUAL.
+  iam_root_user_id: ""
+
+  # Check: iam_password_policy_minimum_length   (HC.IAM.004)
+  # The password policy must require at least this many characters.
+  # Accepts: a number greater than 0.
+  iam_password_min_length: 8
+
+  # Check: iam_password_policy_strength   (HC.IAM.005)
+  # Strength requirements the password policy must meet.
+  # Minimum number of character types (uppercase, lowercase, digits, special), 1 to 4.
+  iam_password_min_char_types: 3
+  # The policy must limit identical consecutive characters to this many or fewer (0 = no limit is a FAIL).
+  iam_password_max_consecutive_identical_chars: 2
+  # true: the policy must forbid a password equal to the user name or its reverse.
+  iam_password_require_not_username: true
+
+  # Check: iam_user_password_age   (HC.IAM.007)
+  # A console password older than this many days is reported as FAIL.
+  # Accepts: a number greater than 0.
+  iam_password_max_age_days: 180
+
+  # Check: iam_user_access_key_rotated   (HC.IAM.018)
+  # An active access key older than this many days is reported as FAIL.
+  # Accepts: a number greater than 0.
+  iam_access_key_max_age_days: 90
+
+  # Check: iam_access_key_management_enabled   (HC.IAM.011)
+  # The state of "Access Key Management" (IAM users may manage their own access keys)
+  # that you require.
+  # true : it must be enabled (the Huawei baseline wording).
+  # false: it must be disabled, so only administrators can create and delete keys.
+  # Accepts: true or false.
+  iam_access_key_management_expected: true
+
+  # Check: iam_user_no_administrator_permissions   (HC.IAM.003)
+  # Permissions (name, display name or glob) that count as administrator permissions.
+  # A permission that allows every action on every resource is always treated as administrator.
+  # Accepts: a list of permission names.
+  iam_admin_permissions:
+    - admin
+    - te_admin
+    - Tenant Administrator
+
+  # Check: iam_login_policy_configured   (HC.IAM.015)
+  # Requirements for the login authentication policy.
+  # Account lockout: locked after at most this many failed logins (3 to 10 in the console).
+  iam_login_policy_max_failed_attempts: 5
+  # Account lockout lasts at least this many minutes (15 to 1440 in the console).
+  iam_login_policy_min_lockout_minutes: 15
+  # A console session times out after at most this many minutes (15 to 1440 in the console).
+  iam_login_policy_max_session_timeout_minutes: 60
+
+  # Check: iam_acl_policy_configured   (HC.IAM.016)
+  # Which access control policies must restrict the allowed addresses.
+  # Accepts: a list with console and/or api.
+  iam_acl_types:
+    - console
+    - api
+
+  # Check: iam_policy_least_privilege   (HC.IAM.017)
+  # Services for which a custom policy may grant every action (for example ecs:*:*).
+  # Granting every action of every service is never accepted.
+  # Accepts: a list of service names such as obs.
+  iam_least_privilege_allowed_wildcard_services: []
+
+  # Check: iam_group_necessary_permissions   (HC.IAM.020)
+  # Every user group must have at least one permission. Add rules to also require
+  # specific permissions for groups. "group" is a name or glob; "permissions" are names,
+  # display names or ids.
+  # Example:
+  #   - group: "ops-*"
+  #     permissions: ["ECS CommonOperations", "VPC ReadOnlyAccess"]
+  iam_group_required_permissions: []
+
+  # Check: iam_agency_specified_policies_bound   (HC.IAM.019)
+  # Permissions that agencies must have. "agency" is a name or glob. Without rules the
+  # check reports MANUAL.
+  # Example:
+  #   - agency: "cross-account-audit"
+  #     permissions: ["ReadOnlyAccess"]
+  iam_agency_required_permissions: []
+
+  # Check: iam_policy_attached_to_intended_principals   (HC.IAM.022)
+  # For each policy (fine-grained system policy or custom policy): who it must be attached
+  # to. It is a FAIL when the policy is attached to anyone else, or is missing from one of
+  # the listed principals. Names accept globs. Without rules the check reports MANUAL.
+  # Example:
+  #   - permission: "OBS Administrator"
+  #     groups: ["storage-admins"]
+  #     users: []
+  #     agencies: []
+  iam_policy_intended_attachments: []
+
+  # Check: iam_role_attached_to_intended_principals   (HC.IAM.023)
+  # Same as above for system roles (coarse-grained permissions such as Tenant Guest).
+  # Example:
+  #   - permission: "Tenant Guest"
+  #     groups: ["read-only-users"]
+  iam_role_intended_attachments: []

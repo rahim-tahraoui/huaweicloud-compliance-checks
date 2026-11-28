@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_user_console_access_without_access_key",
+  "CheckTitle": "Users with a console password do not have access keys",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "IAM users that can sign in to the console should not also have **access keys**. Create separate programmatic-only users for scripts and applications.",
+  "Risk": "A user with both a **console password** and **access keys** doubles the attack surface: a leaked key bypasses the console MFA and login protection.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM DeletePermanentAccessKey --access=<access_key> --user_id=<user_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Open **IAM > Users** and select the user.\\n3. In **Security Settings > Access Keys** delete the keys, or change the user's **Access Type** to programmatic only.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Do not create access keys for users that have a console password; use dedicated programmatic users.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.012. Users whose access type is programmatic only are not evaluated. Reports MANUAL for a user whose keys cannot be read."
+}

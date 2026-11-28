@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "vpc_peering_least_privilege",
+  "CheckTitle": "VPC peering connections follow the principle of least privilege",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Routes that send traffic through a **VPC peering connection** should be as specific as possible. A route to `0.0.0.0/0`, or one less specific than `vpc_peering_min_route_prefix_length` (default `/16`), exposes far more address space to the peer than needed. When `vpc_peering_allowed_tenant_ids` lists approved projects, a peering to any other project also fails. Only ACTIVE peerings are evaluated.",
+  "Risk": "A broad peering route lets every host in the peer VPC reach every host in yours. A compromise on either side can spread across the whole network, and a peering to an unapproved project gives an outsider network-level access.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud VPC DeleteVpcRoute --route_id=<route_id>   # then create a route for the specific subnet only",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Virtual Private Cloud > Route Tables** and open the route table.\\n3. Delete the route with a broad **Destination** and next hop type `VPC peering connection`.\\n4. **Add Route** with only the peer subnet's CIDR.\\n5. Delete peerings to projects you do not approve.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Route only the required peer subnets through a peering connection and approve peer projects explicitly.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.VPC.006. Inputs: vpc_peering_min_route_prefix_length (IPv4 routes; IPv6 only rejects ::/0) and vpc_peering_allowed_tenant_ids (peerings to other projects are evaluated only while the list has entries). A peering without routes passes. Reports MANUAL when peerings or routes cannot be read."
+}

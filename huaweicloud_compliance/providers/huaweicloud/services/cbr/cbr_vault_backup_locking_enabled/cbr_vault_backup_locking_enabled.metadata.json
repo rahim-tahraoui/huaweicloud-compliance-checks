@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_vault_backup_locking_enabled",
+  "CheckTitle": "Backup locking is enabled for CBR vaults",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "**Backup locking** should be enabled for every **CBR vault**. Locked automatic backups enter a **WORM** (write once, read many) state and cannot be deleted before their retention period ends.",
+  "Risk": "Without backup locking, backups can be deleted by mistake or by an attacker with access, for example during a ransomware attack.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Select the vault and enable **Backup Locking**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable backup locking for every CBR vault.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.004. Backup locking cannot be switched off once enabled. A vault for which the API does not return the locked state reports MANUAL."
+}

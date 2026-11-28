@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_access_key_management_enabled",
+  "CheckTitle": "Access key management is enabled",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "The account setting **Access Key Management** controls whether IAM users may create and manage their own **access keys**. The baseline expects it to be **enabled**; set `iam_access_key_management_expected` to `false` if your policy is that only administrators manage access keys.",
+  "Risk": "A wrong access key management setting either blocks users from rotating their own keys (so keys stay in use for long) or lets every user create new keys, depending on your policy.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateDomainProtectPolicy --domain_id=<domain_id> --protect_policy.allow_user.manage_accesskey=true",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account administrator.\\n2. Open **IAM > Security Settings > Basic Information**.\\n3. Set **Access Key Management** to the required state.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Set access key management to the state required by your access key policy.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.011. The baseline title asks for it to be enabled; the expected state is configurable with iam_access_key_management_expected."
+}

@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_root_access_key_disabled",
+  "CheckTitle": "The root account has no active access key (AK/SK)",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "critical",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "The **root** (account owner) user has full, unrestricted access to every resource. Permanent **access keys (AK/SK)** of the root user should not be active; use IAM users with limited permissions for programmatic access.",
+  "Risk": "A leaked **root access key** gives an attacker full control of the account with no MFA prompt, harming **confidentiality**, **integrity** and **availability** of every service.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdatePermanentAccessKey --access=<access_key> --user_id=<root_user_id> --status=inactive",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account owner.\\n2. Open **My Credentials > Access Keys**.\\n3. **Disable** or **Delete** every access key of the account.\\n4. Create IAM users for programmatic access instead.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Disable and delete the access keys of the root account and use IAM users or agencies for programmatic access.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.001. The root user id is detected when you scan with the root account's credentials; otherwise set iam_root_user_id in the audit config. Reports MANUAL when the root user cannot be identified or its keys cannot be read."
+}

@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbh_cloud_eye_enabled",
+  "CheckTitle": "Cloud Eye monitors every CBH instance",
+  "CheckType": [],
+  "ServiceName": "cbh",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "monitoring",
+  "Description": "Every **CBH instance** should be monitored by **Cloud Eye**: an **enabled alarm rule** of the bastion host namespace `SYS.CBH` must cover the instance, either for the whole product or for the instance (directly or through a resource group).",
+  "Risk": "Without monitoring and alarms, resource exhaustion (CPU, memory, disk, sessions) of the bastion host goes unnoticed and administrators can lose access to the systems they manage.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Eye**.\n2. Open **Alarm Management** > **Alarm Rules** and create a rule for **Cloud Bastion Host** (`SYS.CBH`).\n3. Select all instances or the instance, and add a notification topic.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Create an enabled Cloud Eye alarm rule that covers every CBH instance.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBH.002. Only CBH V3.3.30 and later can report to Cloud Eye. An instance whose alarm rules could not be read reports MANUAL."
+}

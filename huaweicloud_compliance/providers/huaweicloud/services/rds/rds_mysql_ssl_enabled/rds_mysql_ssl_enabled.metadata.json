@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "rds_mysql_ssl_enabled",
+  "CheckTitle": "RDS for MySQL instances encrypt data in transit with SSL",
+  "CheckType": [],
+  "ServiceName": "rds",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "database",
+  "Description": "**RDS for MySQL** instances should have **SSL** enabled, so that data sent between clients and the database is **encrypted**.",
+  "Risk": "Without SSL, credentials and data travel in clear text and can be read or changed by anyone who can observe the network path.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Open **Relational Database Service** and select the instance.\n3. Open **Connection Information** (or the **SSL** setting) and turn **SSL** on.\n4. Download the CA certificate and make clients connect with SSL.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable SSL on every RDS for MySQL instance and require clients to use it.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.RDSforMySQL.001. Reads the SSL switch from the instance list (field enable_ssl). An instance for which the API does not return the setting reports MANUAL."
+}

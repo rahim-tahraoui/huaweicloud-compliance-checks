@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_policy_block_mode_enabled",
+  "CheckTitle": "Block mode is enabled in WAF basic web protection",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "In every **protection policy**, **basic web protection** (SQL injection, XSS, command injection and similar) must be on and its **protective action** must be **Block**. In `Log only` mode attacks are detected and recorded but still reach the application.",
+  "Risk": "A policy in **log only** mode does not stop any attack. The WAF looks active while injections and other web attacks succeed.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdatePolicy --policy_id=<policy_id> --action.category=block --options.webattack=true",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Policies** and select the policy.\\n4. Under **Basic Web Protection** set **Protective Action** to **Block** and switch the protection **on**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Set the protective action of basic web protection to Block.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.006. Only policies bound to a domain are evaluated unless waf_evaluate_unbound_policies is true. Reports MANUAL when the policies cannot be read."
+}

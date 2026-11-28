@@ -1,0 +1,19 @@
+{
+  "_readme": "Expected status per check and resource for the base scenario in local_data/cbh_local_data.json, worked out by hand. Statuses that need a different scenario are covered by the variant tests in test_cbh_checks_local_data.py.",
+  "cbh_admin_2fa_enabled": {
+    "cbh-direct": "MANUAL",
+    "cbh-group": "MANUAL",
+    "cbh-uncovered": "MANUAL",
+    "cbh-product": "MANUAL",
+    "cbh-noalarms": "MANUAL",
+    "123456789012-cbh-instances": "MANUAL"
+  },
+  "cbh_cloud_eye_enabled": {
+    "cbh-direct": "PASS",
+    "cbh-group": "PASS",
+    "cbh-uncovered": "FAIL",
+    "cbh-product": "PASS",
+    "cbh-noalarms": "MANUAL",
+    "123456789012-cbh-instances": "MANUAL"
+  }
+}

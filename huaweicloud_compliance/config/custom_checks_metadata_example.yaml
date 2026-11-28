@@ -1,0 +1,7 @@
+### Custom checks metadata example for Huawei Cloud Compliance Checks.
+### Override the severity (and optionally remediation) of any check.
+CustomChecksMetadata:
+  huaweicloud:
+    Checks:
+      iam_user_mfa_enabled:
+        Severity: high

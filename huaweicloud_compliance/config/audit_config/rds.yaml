@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# RDS audit configuration
+#
+# Parameters read by the RDS checks. The RDS service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+#   rds_postgresql_authentication_timeout_configured -> rds_postgresql_authentication_timeout_max_seconds
+#   rds_postgresql_password_encryption_secure        -> rds_postgresql_secure_password_encryption
+#   rds_sqlserver_instance_tags_configured           -> rds_required_tag_keys
+#
+# Every other RDS check works without any input.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: rds_postgresql_authentication_timeout_configured   (Huawei baseline: HC.RDSforPostgreSQL.005)
+  # The PostgreSQL parameter authentication_timeout (seconds) must be at least 1 and at most this value.
+  # Accepts: a number greater than 0.
+  rds_postgresql_authentication_timeout_max_seconds: 60
+
+  # Check: rds_postgresql_password_encryption_secure   (Huawei baseline: HC.RDSforPostgreSQL.014)
+  # Values of the PostgreSQL parameter password_encryption that count as secure.
+  # Accepts: a list of values.
+  rds_postgresql_secure_password_encryption: [scram-sha-256]
+
+  # Check: rds_sqlserver_instance_tags_configured   (Huawei baseline: HC.RDSforSQLServer.028)
+  # Tag keys every RDS for SQL Server instance must have. With an empty list an instance
+  # passes when it has at least one tag.
+  # Accepts: a list of tag keys.
+  rds_required_tag_keys: []

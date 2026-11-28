@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# ELB audit configuration
+#
+# Parameters read by the ELB checks. The ELB service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+# Only four ELB checks need input:
+#
+#   elb_certificate_expiring_soon             -> elb_certificate_expiry_days
+#   elb_listener_access_control_enabled       -> elb_listener_access_control_public_only
+#   elb_listener_encrypted_protocol           -> elb_listener_encrypted_protocols
+#   elb_listener_recommended_security_policy  -> elb_recommended_security_policies
+#
+# Every other ELB check works without any input.
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: elb_certificate_expiring_soon   (Huawei baseline: certificate renewal)
+  # A certificate that expires in fewer days than this is reported as FAIL.
+  # Certificates that are already expired are reported by elb_certificate_not_expired.
+  # Accepts: a number greater than 0.
+  elb_certificate_expiry_days: 30
+
+  # Check: elb_listener_access_control_enabled   (Huawei baseline: HC.ELB.002)
+  # false: every listener must have an IP whitelist or blacklist.
+  # true : only listeners of load balancers that have a public IP are evaluated;
+  #        listeners of private load balancers are skipped.
+  # Accepts: true or false.
+  elb_listener_access_control_public_only: false
+
+  # Check: elb_listener_encrypted_protocol   (Huawei baseline: HC.ELB.005)
+  # Listener protocols accepted as encrypted. An HTTP listener that redirects to an
+  # HTTPS listener also passes. Add TCP or UDP here if plain listeners are intentional
+  # (for example a database port behind a network load balancer).
+  # Accepts: a list of listener protocols (HTTPS, TERMINATED_HTTPS, TLS, QUIC, TCP, UDP, HTTP).
+  elb_listener_encrypted_protocols:
+    - HTTPS
+    - TERMINATED_HTTPS
+    - TLS
+    - QUIC
+
+  # Check: elb_listener_recommended_security_policy   (Huawei baseline: HC.ELB.012)
+  # Security policies (tls_ciphers_policy) accepted on HTTPS and TLS listeners.
+  # The default list contains the policies that allow only TLS 1.2 and later.
+  # A custom security policy is judged by its protocols instead (TLS 1.2 and 1.3 only).
+  # Accepts: a list of policy names.
+  elb_recommended_security_policies:
+    - tls-1-2
+    - tls-1-2-strict
+    - tls-1-2-fs
+    - tls-1-2-fs-with-1-3
+    - tls-1-2-strict-no-cbc

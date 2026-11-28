@@ -1,0 +1,262 @@
+{
+  "_readme": "Local RDS data for local tests. Instances have the shape of the ListInstances answer (SDK field names). ssl_enabled is stored in whichever SDK field holds the SSL switch. auditlog_policies is the answer of the audit log policy call (MySQL), configurations the answer of the parameters call (PostgreSQL), both per instance id; auditlog_denied and configuration_denied list instances whose call is answered with an access error. A field that is left out is a value the API did not return. IDs are readable on purpose. Nothing here is real.",
+  "regions": {
+    "ap-southeast-1": {
+      "instances": [
+        {
+          "id": "rds-mysql-good",
+          "name": "mysql-good",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "MySQL",
+            "version": "8.0"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 3306,
+          "ssl_enabled": true,
+          "tags": [
+            {
+              "key": "env",
+              "value": "prod"
+            }
+          ],
+          "disk_encryption_id": "kms-0001"
+        },
+        {
+          "id": "rds-mysql-weak",
+          "name": "mysql-weak",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "MySQL",
+            "version": "5.7"
+          },
+          "public_ips": [
+            "203.0.113.10"
+          ],
+          "backup_strategy": {
+            "keep_days": 0
+          },
+          "port": 3306,
+          "ssl_enabled": false,
+          "tags": []
+        },
+        {
+          "id": "rds-mysql-unreadable",
+          "name": "mysql-unreadable",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "MySQL",
+            "version": "8.0"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 3306,
+          "tags": [
+            {
+              "key": "env",
+              "value": "dev"
+            }
+          ],
+          "disk_encryption_id": "kms-0001"
+        },
+        {
+          "id": "rds-pg-good",
+          "name": "pg-good",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "PostgreSQL",
+            "version": "14"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 15432,
+          "tags": [
+            {
+              "key": "env",
+              "value": "prod"
+            }
+          ],
+          "disk_encryption_id": "kms-0001"
+        },
+        {
+          "id": "rds-pg-weak",
+          "name": "pg-weak",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "PostgreSQL",
+            "version": "12"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 0
+          },
+          "port": 5432,
+          "tags": []
+        }
+      ],
+      "auditlog_policies": {
+        "rds-mysql-good": {
+          "keep_days": 30,
+          "audit_types": [
+            "SELECT",
+            "INSERT"
+          ]
+        },
+        "rds-mysql-weak": {
+          "keep_days": 0,
+          "audit_types": []
+        },
+        "rds-mysql-unreadable": {
+          "keep_days": 30
+        }
+      },
+      "auditlog_denied": [
+        "rds-mysql-unreadable"
+      ],
+      "configurations": {
+        "rds-pg-good": [
+          {
+            "name": "pgaudit.log",
+            "value": "ddl,write"
+          },
+          {
+            "name": "authentication_timeout",
+            "value": "30"
+          },
+          {
+            "name": "password_encryption",
+            "value": "scram-sha-256"
+          }
+        ],
+        "rds-pg-weak": [
+          {
+            "name": "pgaudit.log",
+            "value": "none"
+          },
+          {
+            "name": "authentication_timeout",
+            "value": "300"
+          },
+          {
+            "name": "password_encryption",
+            "value": "md5"
+          }
+        ]
+      }
+    },
+    "eu-west-101": {
+      "instances": [
+        {
+          "id": "rds-pg-noparams",
+          "name": "pg-noparams",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "PostgreSQL",
+            "version": "13"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "tags": [],
+          "disk_encryption_id": "kms-0001"
+        },
+        {
+          "id": "rds-pg-missing-params",
+          "name": "pg-missing-params",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "PostgreSQL",
+            "version": "13"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 5433,
+          "tags": []
+        },
+        {
+          "id": "rds-sqlserver-tagged",
+          "name": "sqlserver-tagged",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "SQLServer",
+            "version": "2019_SE"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 1433,
+          "tags": [
+            {
+              "key": "owner",
+              "value": "team-a"
+            }
+          ],
+          "disk_encryption_id": "kms-0001"
+        },
+        {
+          "id": "rds-sqlserver-untagged",
+          "name": "sqlserver-untagged",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "SQLServer",
+            "version": "2019_SE"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 0
+          },
+          "port": 1433,
+          "tags": []
+        },
+        {
+          "id": "rds-sqlserver-unknown-tags",
+          "name": "sqlserver-unknown-tags",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "SQLServer",
+            "version": "2019_SE"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 1433
+        },
+        {
+          "id": "rds-mariadb",
+          "name": "mariadb",
+          "status": "ACTIVE",
+          "datastore": {
+            "type": "MariaDB",
+            "version": "10.5"
+          },
+          "public_ips": [],
+          "backup_strategy": {
+            "keep_days": 7
+          },
+          "port": 3306,
+          "tags": [],
+          "disk_encryption_id": "kms-0001"
+        }
+      ],
+      "configuration_denied": [
+        "rds-pg-noparams"
+      ],
+      "configurations": {
+        "rds-pg-noparams": [],
+        "rds-pg-missing-params": []
+      }
+    }
+  }
+}

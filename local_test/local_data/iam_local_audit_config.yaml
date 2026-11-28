@@ -1,0 +1,28 @@
+# Audit config used by the local IAM tests, like the file you would pass with --config-file.
+# The rules below belong to the local data (agencies, groups and permissions in iam_local_data.json).
+huaweicloud:
+  iam_group_required_permissions:
+    - group: "developers"
+      permissions: ["ECS CommonOperations"]
+    - group: "readonly-*"
+      permissions: ["Tenant Guest", "VPC ReadOnlyAccess"]
+  iam_agency_required_permissions:
+    - agency: "cross-account-audit"
+      permissions: ["ReadOnlyAccess"]
+    - agency: "ops-*"
+      permissions: ["ECS FullAccess"]
+    - agency: "ghost-agency"
+      permissions: ["ReadOnlyAccess"]
+  iam_policy_intended_attachments:
+    - permission: "OBS Administrator"
+      groups: ["developers"]
+      users: []
+    - permission: "ECS CommonOperations"
+      groups: ["developers"]
+    - permission: "ReadOnlyAccess"
+      agencies: ["cross-account-audit", "partner-*"]
+  iam_role_intended_attachments:
+    - permission: "Tenant Administrator"
+      groups: ["admins"]
+    - permission: "Tenant Guest"
+      groups: ["readonly-*"]

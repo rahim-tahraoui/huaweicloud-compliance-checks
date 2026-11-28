@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_policy_cc_protection_enabled",
+  "CheckTitle": "CC attack protection is enabled in WAF policies",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "In every **protection policy**, **CC attack protection** must be on and have at least one enabled rule that blocks or challenges (a rule that only logs does not protect unless `waf_cc_accept_log_only` is true). CC rules limit the request rate per client.",
+  "Risk": "Without **CC protection** a single client or a small botnet can flood expensive URLs and exhaust the application, causing a denial of service.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF CreateCcRule --policy_id=<policy_id> --name=<rule_name> --mode=0 --url=/ --limit_num=100 --limit_period=60 --tag_type=ip --action.category=block",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Policies**, select the policy and choose **CC Attack Protection**.\\n4. Switch the protection **on** and **Add Rule** with a rate limit and the action **Block** (or captcha).",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable CC attack protection with a blocking rule in every policy in use.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "threat-detection"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.014. Only policies bound to a domain are evaluated unless waf_evaluate_unbound_policies is true. Allow log-only rules with waf_cc_accept_log_only. Reports MANUAL when policies or rules cannot be read."
+}

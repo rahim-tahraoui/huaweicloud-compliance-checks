@@ -1,0 +1,129 @@
+{
+  "_readme": "Base scenario for the CBH checks. ap-southeast-1: instances covered by a dimension rule, by a resource group rule, and not covered (a product level rule exists but is disabled, and a rule of another namespace is ignored). eu-west-101: covered by an enabled product level rule. ap-southeast-3: instance whose Cloud Eye rules are denied. cn-north-4: instances cannot be listed (denied). Field names are the ones of the Huawei Cloud SDK models.",
+  "regions": {
+    "ap-southeast-1": {
+      "instances": [
+        {
+          "instance_id": "cbh-direct",
+          "name": "cbh-direct",
+          "server_id": "srv-direct",
+          "status_info": {
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "instance_id": "cbh-group",
+          "name": "cbh-group",
+          "server_id": "srv-group",
+          "status_info": {
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "instance_id": "cbh-uncovered",
+          "name": "cbh-uncovered",
+          "server_id": "srv-uncovered",
+          "status_info": {
+            "status": "ACTIVE"
+          }
+        }
+      ],
+      "alarms": [
+        {
+          "alarm_id": "al0000000000000000000001",
+          "name": "direct-rule",
+          "namespace": "SYS.CBH",
+          "enabled": true,
+          "resource_level": "dimension",
+          "resources": [
+            {
+              "dimensions": [
+                {
+                  "name": "server_id",
+                  "value": "srv-direct"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "alarm_id": "al0000000000000000000002",
+          "name": "group-rule",
+          "namespace": "SYS.CBH",
+          "enabled": true,
+          "resource_level": "dimension",
+          "resources": [
+            {
+              "resource_group_id": "rg-1",
+              "resource_group_name": "bastions"
+            }
+          ]
+        },
+        {
+          "alarm_id": "al0000000000000000000003",
+          "name": "disabled-product-rule",
+          "namespace": "SYS.CBH",
+          "enabled": false,
+          "resource_level": "product",
+          "resources": []
+        },
+        {
+          "alarm_id": "al0000000000000000000004",
+          "name": "ecs-rule",
+          "namespace": "SYS.ECS",
+          "enabled": true,
+          "resource_level": "product",
+          "resources": []
+        }
+      ],
+      "alarm_resources": {
+        "al0000000000000000000002": [
+          [
+            {
+              "name": "server_id",
+              "value": "srv-group"
+            }
+          ]
+        ]
+      }
+    },
+    "eu-west-101": {
+      "instances": [
+        {
+          "instance_id": "cbh-product",
+          "name": "cbh-product",
+          "server_id": "srv-product",
+          "status_info": {
+            "status": "ACTIVE"
+          }
+        }
+      ],
+      "alarms": [
+        {
+          "alarm_id": "al0000000000000000000005",
+          "name": "all-bastions",
+          "namespace": "SYS.CBH",
+          "enabled": true,
+          "resource_level": "product",
+          "resources": []
+        }
+      ]
+    },
+    "ap-southeast-3": {
+      "instances": [
+        {
+          "instance_id": "cbh-noalarms",
+          "name": "cbh-noalarms",
+          "server_id": "srv-noalarms",
+          "status_info": {
+            "status": "ACTIVE"
+          }
+        }
+      ],
+      "alarms_denied": true
+    },
+    "cn-north-4": {
+      "instances_denied": true
+    }
+  }
+}

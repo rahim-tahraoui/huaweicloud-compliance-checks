@@ -1,0 +1,10 @@
+### Mutelist example for Huawei Cloud Compliance Checks
+Mutelist:
+  Accounts:
+    "*":
+      Checks:
+        "iam_user_mfa_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "break-glass-user"

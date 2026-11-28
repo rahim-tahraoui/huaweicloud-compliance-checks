@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "vpc_network_acl_restricts_risky_ports",
+  "CheckTitle": "Network ACLs do not allow every source address to reach remote management and high-risk ports",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "A **network ACL** that is switched on and bound to subnets must not allow inbound traffic from **every source address** (`0.0.0.0/0`, `::/0` or no source) to **remote management** and **high-risk ports** such as `22`, `3389` and `3306`. The ports are set with `vpc_acl_restricted_ports`. Rules are read in order, so an earlier deny for all sources protects the port.",
+  "Risk": "An ACL that opens `SSH`, `RDP` or database ports to the whole internet exposes every host in the subnet to **brute force**, **credential stuffing** and exploitation of known vulnerabilities.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-vpc/vpc_acl_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud VPC NeutronUpdateFirewallRule --firewall_rule_id=<rule_id> --firewall_rule.source_ip_address=<trusted_cidr>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Virtual Private Cloud > Access Control > Network ACLs**.\\n3. Open the ACL and its **Inbound Rules**.\\n4. Change the **Source** of the rule that allows the risky port from `0.0.0.0/0` to a trusted CIDR, or set it to `Deny`.\\n5. Click **OK**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Restrict inbound ACL rules for management and database ports to trusted source ranges.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.VPC.004. Only ACLs that are switched on and bound to at least one subnet are evaluated; only inbound rules and TCP traffic count. Overlaps in purpose, not data, with vpc_security_group_open_ingress (security groups). Change the ports with vpc_acl_restricted_ports."
+}

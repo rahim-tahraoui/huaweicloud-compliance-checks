@@ -1,0 +1,34 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_user_access_key_rotated",
+  "CheckTitle": "IAM user access keys are rotated within the specified period",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "Active **access keys** should be rotated at least every **90 days** (configurable with `iam_access_key_max_age_days`). Only users that have an active key are evaluated.",
+  "Risk": "Long-lived keys have more time to leak and are rarely noticed when abused. Rotation limits how long a leaked key stays useful.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM CreatePermanentAccessKey --credential.user_id=<user_id>   # then disable and delete the old key",
+      "NativeIaC": "",
+      "Other": "1. Create a new access key for the user and update the applications that use it.\\n2. Set the old key to **Disabled** and verify nothing breaks.\\n3. **Delete** the old key.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Rotate access keys regularly and delete the old keys after the switch.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.018. The age is measured from the key creation time. Reports MANUAL for a user whose keys cannot be read."
+}

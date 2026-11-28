@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "elb_pool_member_healthy",
+  "CheckTitle": "ELB backend pool members should be healthy",
+  "CheckType": [],
+  "ServiceName": "elb",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "Ensure that **ELB backend pool members** report an `operating_status` of `ONLINE`. Members with `NO_MONITOR` are covered by the health monitor check.",
+  "Risk": "Unhealthy backend members reduce capacity and can cause failed requests or a full outage when all members of a pool are down.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-elb/elb_ug_hc_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\n2. Navigate to **Elastic Load Balance** and open the backend server group.\n3. Check the **health status** of each backend server and fix or remove unhealthy ones.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Investigate and repair unhealthy backend servers, or remove them from the pool.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

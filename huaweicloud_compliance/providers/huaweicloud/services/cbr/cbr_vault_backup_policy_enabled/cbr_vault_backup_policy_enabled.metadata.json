@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_vault_backup_policy_enabled",
+  "CheckTitle": "CBR vaults have an enabled backup policy",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "Every **CBR backup vault** should have an **enabled backup policy**, so that backups are taken automatically.",
+  "Risk": "A vault without an enabled policy only holds the backups that someone took by hand, so the data is not protected continuously.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Open **Policies**, create or enable a backup policy.\n3. Bind the policy to the vault.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Bind an enabled backup policy to every vault.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.006. Replication target vaults (protect type replication) are skipped."
+}

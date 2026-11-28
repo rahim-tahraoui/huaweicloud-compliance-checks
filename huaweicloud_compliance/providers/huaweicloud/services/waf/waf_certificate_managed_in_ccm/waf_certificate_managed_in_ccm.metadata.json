@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "waf_certificate_managed_in_ccm",
+  "CheckTitle": "Website certificates of WAF domains are managed in CCM",
+  "CheckType": [],
+  "ServiceName": "waf",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "network",
+  "Description": "The **HTTPS certificate** of every WAF domain should be managed in **Cloud Certificate Manager (CCM)**, not uploaded to WAF by hand. CCM tracks expiry, renews and deploys certificates centrally.",
+  "Risk": "Certificates uploaded by hand are easy to forget: they expire without notice, which takes the site down, and old copies of private keys stay around in several services.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-waf/waf_01_0001.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud WAF UpdateHost --instance_id=<host_id> --certificateid=<ccm_certificate_id>",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console**.\\n2. Choose **Web Application Firewall**.\\n3. Open **Website Settings** and **Edit** the domain.\\n4. Under **Certificate**, choose a certificate **from CCM** (not *Upload*), then click **OK**.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use a CCM-managed certificate for every HTTPS domain.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.WAF.012. The WAF certificate list has no field for the source, so a certificate counts as managed in CCM when it appears only when query_scm is true (verify on a real account). Only domains that serve HTTPS are evaluated. Reports MANUAL when the certificate of a domain is not in the lists."
+}

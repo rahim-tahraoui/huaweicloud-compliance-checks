@@ -1,0 +1,36 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "iam_operation_protection_enabled",
+  "CheckTitle": "Operation protection is enabled for the account",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "IAM",
+  "Description": "**Operation protection** requires a second verification before critical operations such as deleting resources or managing credentials. It should be enabled for the account.",
+  "Risk": "Without **operation protection**, an attacker or a mistaken session can perform destructive operations without any extra confirmation.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://support.huaweicloud.com/intl/en-us/usermanual-iam/iam_01_0012.html"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "hcloud IAM UpdateDomainProtectPolicy --domain_id=<domain_id> --protect_policy.operation_protection=true",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** as the account administrator.\\n2. Open **IAM > Security Settings > Critical Operations**.\\n3. Enable **Operation Protection** and choose the verification method.",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable operation protection for the account.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.IAM.010. Related to iam_root_hardware_mfa_enabled, which uses the same setting as a root MFA proxy."
+}

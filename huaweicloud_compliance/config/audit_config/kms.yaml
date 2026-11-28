@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# KMS audit configuration
+#
+# Parameters read by the KMS checks. The KMS service loads this file
+# automatically. A value in the config file you pass with --config-file
+# (huaweicloud: section) takes precedence over the value written here.
+# Each value below is also the built-in default of its check, so deleting a
+# line (or this file) does not change how the checks behave.
+#
+# Checks that need no input: kms_key_rotation_enabled (HC.DEW.002) and
+# kms_key_not_pending_deletion (HC.DEW.008).
+# ---------------------------------------------------------------------------
+huaweicloud:
+
+  # Check: kms_key_algorithm_secure   (HC.DEW.006)
+  # Key algorithms (the "key spec" of a key) that you accept. Keys with any other
+  # algorithm are reported as FAIL.
+  # Available key specs: AES_256, SM4, RSA_2048, RSA_3072, RSA_4096, EC_P256, EC_P384, SM2.
+  # Default: AES_256 for symmetric keys, and for asymmetric keys the sizes that give at least
+  # 128 bits of security (RSA_3072, RSA_4096, EC_P384). SM4, SM2, EC_P256 and RSA_2048 are
+  # not accepted by default; add them here if your organization requires them.
+  # Accepts: a list of key specs.
+  kms_allowed_key_specs:
+    - AES_256
+    - RSA_3072
+    - RSA_4096
+    - EC_P384
+
+  # Check: kms_key_not_shared_with_other_accounts   (HC.DEW.007)
+  # Account (domain) ids that may be given access to your keys through a grant, for
+  # example a partner account or your own other accounts. A grant to any other account
+  # is reported as FAIL. Grants to users of the key's own account are always fine.
+  # Example:
+  #   - "0d0466b00d0466b00d0466b00d0466b0"
+  # Accepts: a list of account ids.
+  kms_trusted_account_ids: []

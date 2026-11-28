@@ -1,0 +1,32 @@
+{
+  "Provider": "huaweicloud",
+  "CheckID": "cbr_backup_retention_sufficient",
+  "CheckTitle": "CBR backup policies keep backups long enough",
+  "CheckType": [],
+  "ServiceName": "cbr",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "NotDefined",
+  "ResourceGroup": "storage",
+  "Description": "A **CBR backup policy** should keep its backups for at least `cbr_min_retention_days` (default **35**) days. A policy that never cleans up its backups passes.",
+  "Risk": "Short retention removes the older restore points, so damage that is discovered late can no longer be repaired.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Log on to the **Huawei Cloud console** and open **Cloud Backup and Recovery**.\n2. Open **Policies** and edit the backup policy.\n3. Raise the retention period (or the number of backups kept).",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Keep backups for at least the minimum retention period.",
+      "Url": ""
+    }
+  },
+  "Categories": [],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": "Huawei baseline rule HC.CBR.008. Input: cbr_min_retention_days in config/audit_config/cbr.yaml. A retention by backup count is converted with the longest interval of the schedule. Disabled policies are skipped."
+}
