@@ -45,7 +45,7 @@ dependencies = [
   "huaweicloudsdkwaf==3.1.204",
   "jsonschema==4.23.0",
   "markdown==3.10.2",
-  "markupsafe==3.0.3",
+  "markupsafe==3.0.4",
   "py-ocsf-models==0.10.0",
   "pydantic==2.12.5",
   "pytz==2025.1",
