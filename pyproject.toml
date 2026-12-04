@@ -32,7 +32,7 @@ dependencies = [
   "huaweicloudsdkces==3.1.223",
   "huaweicloudsdkcfw==3.1.223",
   "huaweicloudsdkcore==3.1.223",
-  "huaweicloudsdkcts==3.1.204",
+  "huaweicloudsdkcts==3.1.223",
   "huaweicloudsdkecs==3.1.204",
   "huaweicloudsdkelb==3.1.204",
   "huaweicloudsdkevs==3.1.204",
